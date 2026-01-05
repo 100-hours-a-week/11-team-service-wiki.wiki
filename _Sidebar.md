@@ -1,6 +1,5 @@
 ### 🏠 Project Overview
-* [[개발 일정]]
-* [[회의록]]
+* [[Home]]
 
 ### 🏗️ Technical Wiki
 * [[Backend Wiki]]
