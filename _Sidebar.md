@@ -11,7 +11,7 @@
 ---
 ### 🎯 Agile Planning
 * [[Roadmap]]
-* [[Product-Backlog]]
-* [[Release-Planning]]
-* [[Sprint-Backlog]]
-* [[Sprint-Planning]]
+* [[Product Backlog]]
+* [[Release Planning]]
+* [[Sprint Backlog]]
+* [[Sprint Planning]]
