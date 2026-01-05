@@ -10,8 +10,8 @@
 
 ---
 ### 🎯 Agile Planning
-* [[로드맵]]
-* [[프로덕트 백로그]]
-* [[릴리즈 플래닝]]
-* [[스프린트 플래닝]]
-* [[스프린트 백로그]]
+* [[Roadmap]]
+* [[Product-Backlog]]
+* [[Release-Planning]]
+* [[Sprint-Backlog]]
+* [[Sprint-Planning]]
