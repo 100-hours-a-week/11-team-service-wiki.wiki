@@ -21,6 +21,7 @@
 
 ---
 
+<a id="1-api-엔드포인트-및-공통-기능-정의"></a>
 ### 1. API 엔드포인트 및 공통 기능 정의
 
 | **Method** | **Endpoint** | **기능 설명** |
@@ -33,6 +34,7 @@
 
 ---
 
+<a id="2-api-공통-명세"></a>
 ### 2. API 공통 명세
 
 #### 2.1 요청 구조 (Request Structure)
@@ -88,9 +90,11 @@
 
 ---
 
+<a id="3-api-상세-명세"></a>
 ### 3.  API 상세 명세
 
-### 3.1 🔍 채용 공고 분석 API
+<a id="31-채용-공고-분석-api"></a>
+### 3.1 채용 공고 분석 API
 
 POST /api/v1/job-posting/analyze
 
@@ -167,7 +171,8 @@ curl -X POST https://api.example.com/api/v1/job-posting/analyze \
 
 ---
 
-### 3.2 📝 지원자 평가 API
+<a id="32-지원자-평가-api"></a>
+### 3.2 지원자 평가 API
 
 POST /api/v1/applicant/evaluate
 
@@ -253,7 +258,8 @@ curl -X POST https://api.example.com/api/v1/applicant/evaluate \
 }
 ```
 
-### 3.3 ⚖️ 지원자 비교 API
+<a id="33-지원자-비교-api"></a>
+### 3.3 지원자 비교 API
 
 POST /api/v1/applicant/compare
 
@@ -347,7 +353,8 @@ curl -X POST https://api.example.com/api/v1/applicant/compare \
 
 ---
 
-### 3.4 📄 이력서 분석 API
+<a id="34-이력서-분석-api"></a>
+### 3.4 이력서 분석 API
 
 POST /api/v1/resume/analyze
 
@@ -409,7 +416,8 @@ curl -X POST https://api.example.com/api/v1/resume/analyze \
 
 ---
 
-### 3.5 📂 포트폴리오 분석 API
+<a id="35-포트폴리오-분석-api"></a>
+### 3.5 포트폴리오 분석 API
 
 POST /api/v1/portfolio/analyze
 
@@ -471,6 +479,7 @@ curl -X POST https://api.example.com/api/v1/portfolio/analyze \
 
 ---
 
+<a id="4-서비스-아키텍처-연동-및-역할"></a>
 ### 4. 서비스 아키텍처 연동 및 역할
 
 #### 4.1 전체 시스템 아키텍처 다이어그램
@@ -511,7 +520,8 @@ graph LR
 
 ---
 
-### 5. 🌐 HTTP 상태 코드
+<a id="5-http-상태-코드"></a>
+### 5. HTTP 상태 코드
 
 | HTTP 상태 코드 | 의미 | 발행 상황 예시 |
 | :--- | :--- | :--- |
@@ -523,7 +533,8 @@ graph LR
 | **503 Service Unavailable** | 서비스 이용 불가 | 트래픽 폭주로 인한 과부하 또는 시스템 점검 중 |
 | **504 Gateway Timeout** | 시간 초과 | AI 분석 작업이 제한 시간을 초과했을 때 |
 
-### 6. ⚠️ 에러 응답 코드
+<a id="6-에러-응답-코드"></a>
+### 6. 에러 응답 코드
 
 #### 6.1 공통 응답코드
 | 응답 코드 | 메시지 | 설명 |
