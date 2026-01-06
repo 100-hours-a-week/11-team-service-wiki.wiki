@@ -37,9 +37,6 @@
 - 2주간 예상 총 방문: 약 500회 클릭, 실사용자 5명 미만
 
 
-
----
-
 ### 1-2. 한계 및 문제점
 
 
@@ -53,13 +50,7 @@
 
 
 <!-- notionvc: 129a379f-58b8-4949-b828-d63ab589a3aa -->
-
-## 2. 배포 프로세스 설계
-
-### a. 첫 수동 배포 시 가이드
-
----
-
+## 2. **배포 프로세스 설계**
 ### INFO
 
 배포 담당자: 클라우드 리더 (sol)
@@ -70,9 +61,7 @@
 
 다운타임: .
 
-### 수행 명령어 체크리스트
-
----
+### **2-1. 첫 배포 시 환경 세팅**
 
 - [ ]  apt 패키지 업데이트
     
@@ -89,6 +78,13 @@
     
 - [ ]  git clone
     
+    <aside>
+    💡
+    
+    git clone시 remote origin 주소는 자동으로 추가됨.
+    
+    </aside>
+    
     ```bash
     # /home/ubuntu
     $ git clone ${프론트엔드 git repository} frontend
@@ -96,7 +92,7 @@
     $ git clone ${fastAPI git repository} fastAPI
     ```
     
-- [ ]  Nginx 설치 및 conf 파일 작성, 실행
+- [ ]  Nginx 설치 및 conf 파일 작성
     
     **(추후 작성 필요)**
     
@@ -155,26 +151,16 @@
     EOF
     
     # 환경변수 적용
+    # 서버 세션 재접속시 환경변수를 다시 적용해야 함.
+    $ set -a
     $ source .env
+    $ set +a
     ```
     
-- [ ]  프로젝트 폴더로 이동 및 빌드, 실행
-    - 백엔드
-        
-        ```bash
-        # 백엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/backend
-        
-        # 빌드
-        $ ./gradlew build
-        
-        # 실행
-        $ nohup java -jar build/libs/${프로젝트 명}.jar > backend.log 2>&1 &
-        
-        # 실행 확인
-        ps aux | grep java
-        ```
-        
+
+### 2-2. 빌드 (수동 CI)
+
+- [ ]  프로젝트 폴더로 이동 및 빌드
     - 프론트엔드
         
         ```bash
@@ -186,12 +172,16 @@
         
         # 빌드
         $ npm run build
+        ```
         
-        # 실행
-        $ nohup npx serve build -l 3000 > frontend.log 2>&1 &
+    - 백엔드
         
-        # 실행 확인
-        $ ps aux | grep serve
+        ```bash
+        # 백엔드 프로젝트 디렉토리로 이동
+        $ cd /home/ubuntu/backend
+        
+        # 빌드
+        $ ./gradlew build
         ```
         
     - fastAPI
@@ -212,30 +202,154 @@
         
         # 서버 설치 
         $ pip install fastapi uvicorn
+        ```
+        
+- [ ]  각 프로젝트별 빌드 성공 여부를 확인합니다.
+    - [ ]  빌드 과정에서 에러가 0개인가?
+    - [ ]  빌드 과정에서 경고는 10개 이하인가?
+    - [ ]  빌드 파일이 생성이 되었는가?절
+
+### 2-3. 실행 (수동 CD)
+
+- [ ]  실행 및 실행 확인
+    - 프론트엔드
+        
+        ```bash
+        # 프론트엔드 프로젝트 디렉토리로 이동
+        $ cd /home/ubuntu/frontend
+        
+        # 실행
+        $ nohup npx serve build -l 3000 > frontend.log 2>&1 &
+        
+        # 실행 확인
+        $ ps aux | grep serve
+        ```
+        
+    - 백엔드
+        
+        ```bash
+        # 백엔드 프로젝트 디렉토리로 이동
+        $ cd /home/ubuntu/backend
+        
+        # 실행
+        $ nohup java -jar build/libs/${프로젝트 명}.jar > backend.log 2>&1 &
+        
+        # 실행 확인
+        $ ps aux | grep java
+        ```
+        
+    - fastAPI
+        
+        ```bash
+        # 프론트엔드 프로젝트 디렉토리로 이동
+        $ cd /home/ubuntu/fastAPI
         
         # 실행
         $ nohup .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 > fastapi.log 2>&1 &
         
+        # 실행 확인 
+        $ ps aux | grep uvicorn
         ```
         
 
-### b. 재배포 시 가이드
+### 2-4. 서버 응답 확인
 
----
+- [ ]  서버 응답 확인
+- 백엔드
+    
+    ```bash
+    # 내부에서 루프백 주소로 서버 응답 확인
+    $ curl http://localhost:8080/api/health
+    ```
+    
+    혹은
+    
+    ```bash
+    # 외부에서 도메인 주소로 서버 응답 확인
+    $ curl http://${도메인 주소}:8080/api/health
+    ```
+    
+- 프론트엔드
+    
+    ```bash
+    # 내부에서 루프백 주소로 서버 응답 확인
+    $ curl http://localhost:3000/health
+    ```
+    
+    혹은
+    
+    ```bash
+    # 외부에서 도메인 주소로 서버 응답 확인
+    $ curl http://${도메인 주소}:3000/health
+    ```
+    
+- fastAPI
+    
+    ```bash
+    # 내부에서 루프백 주소로 서버 응답 확인
+    $ curl http://localhost:8000/api/health
+    ```
+    
+    혹은
+    
+    ```bash
+    # 외부에서 도메인 주소로 서버 응답 확인
+    $ curl http://${도메인 주소}:8000/api/health
+    ```
+    
 
-### INFO
+### 2-5. 트러블 슈팅
 
-배포 담당자: 클라우드 리더 (sol)
+- 어플리케이션 프로세스가 종료되어 ps 명령어 사용 결과 프로세스가 뜨지 않는 경우
+    1. 로그 확인
+        
+        ```bash
+        $ tail -n 100 ${frontend | backend | fastapi}.log
+        ```
+        
+    2. 에러 원인 파악 및 해결
+        1. DB 관련 에러인 경우 예)“Connection refused.”
+            - DB 기동 확인 및 기동하지 않은 상태일 경우 DB 기동 후 백엔드 재기동
+                
+                ```bash
+                $ sudo systemctl start mysql
+                $ nohup java -jar build/libs/${프로젝트 명}.jar > backend.log 2>&1 &
+                ```
+                
+        2. 환경변수 설정 에러인 경우 
+            - 환경 변수가 로드되는지 확인
+                
+                ```bash
+                echo ${환경변수 이름}
+                ```
+                
+                - 로드되지 않을 경우 환경변수 등록 확인 및 등록
+                    
+                    ```bash
+                    $ set -a
+                    $ source .env
+                    $ set +a
+                    ```
+                    
+                - 어플리케이션 재시동(실행 명령어는 2-3. 실행 파트 참고)
+        
+        c. 포트 바인딩 에러인 경우 예)”Address already in use.”
+        
+        - 포트가 이미 쓰이고 있는지 확인
+            
+            ```bash
+            $ sudo lsof -i :${3000 | 8080 | 8000}
+            ```
+            
+        - 쓰이고 있다면 프로세스 종료 및 어플리케이션 재시동(실행 명령어는 2-3. 실행 파트 참고)
+            
+            ```bash
+            $ kill -15 <PID>  
+            $ nohup ... > ${frontend | backend | fastapi}.log 2>&1 &
+            ```
+            
 
-사용 도구: ssh, git
-
-소요시간: 약 10분 소모 예상
-
-다운타임: 10분 소모
-
-### 수행 명령어 체크리스트
-
----
+### 2-6. 재배포 시 가이드
 
 - 프론트엔드
     
@@ -257,6 +371,10 @@
     
     # 실행
     $ nohup npx serve build -l 3000 > frontend.log 2>&1 &
+    
+    # 실행 확인
+    $ ps aux | grep serve
+    
     ```
     
 - 백엔드
@@ -276,6 +394,9 @@
     
     # 실행 
     $ nohup java -jar build/libs/${프로젝트 명}.jar > backend.log 2>&1 &
+    
+    # 실행 확인
+    $ ps aux | grep java
     ```
     
 - fastAPI
@@ -303,6 +424,8 @@
     # 실행
     $ nohup .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 > fastapi.log 2>&1 &
     
+    # 실행 확인 
+    $ ps aux | grep uvicorn
     ```
 
 ## 3. 구성도 및 명세 작성
