@@ -428,5 +428,59 @@
     $ ps aux | grep uvicorn
     ```
 
-## 3. 구성도 및 명세 작성
+## 3. EC2 인스턴스 타입 선정 기준 (T2 / T3, micro / small / medium)
+
+### 3-1. 인스턴스 타입 선정 배경
+
+- Backend: Spring Boot
+- Database: MySQL
+- Frontend: React(JS)
+- FastAPI
+
+### 3-2. micro / small 선택 근거
+
+경험에 의한 판단으로 micro 대신 최소 small 이상의 인스턴스 사용으로의 결정
+
+- t2.micro 환경에서
+    - Spring Boot와 MySQL만 실행해도 메모리 여유가 매우 제한적
+
+### 3-3. small / medium 선택 근거
+
+### 판단 기준 값의 모호성
+
+- small과 medium의 선택은 CPU보다 메모리 용량 차이의 영향이 큼
+- 현 시점에서는 다음 요소들이 확정되지 않음
+    - 실제 트래픽 규모
+    - 동시 요청 수
+
+### 선택 전략
+
+- 초기에는 small 인스턴스로 시작
+- 실제 서비스 실행 후 다음 지표를 기준으로 확장 여부를 판단
+    - 메모리 사용률
+    - 응답 지연 여부
+
+### 3-4. T2와 T3 계열 선택 근거
+
+### 계열별 특성 비교
+
+| 계열 | vCPU | 특성 |
+| --- | --- | --- |
+| T2 | 1 | 단일 vCPU 기반 처리 |
+| T3 | 2 | 멀티스레드 및 동시 처리에 유리 |
+
+### T3 선택 이유
+
+- 프론트엔드, 백엔드, fastapi, MySQL을 모두 한 인스턴스에서 가동을 시키기에 최악의 경우 부하가 겹칠 수 있다. 이때를 대비하여 안정성을 생각해 t2보다는 t3를 선택하는 것이 안전하다.
+
+따라서 본 서비스 특성상
+
+단일 vCPU 기반의 T2보다 두 개의 vCPU를 사용하는 T3 계열이 더 적합하다고 판단한다.
+
+### 3-5. 종합 판단
+
+- Spring Boot와 MySQL 실행으로 small 이상의 사양 필요
+- 프론트엔드, 백엔드, fastapi, MySQL 감당을 위해 t2보다는 t3 선택하는 것이 안전
+
+## 4. 구성도 및 명세 작성
 <img width="700" alt="제목 없는 다이어그램 drawio (3)" src="https://github.com/user-attachments/assets/175ced0d-a6e1-40f1-87a2-d7036055859f" />
