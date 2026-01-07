@@ -168,15 +168,22 @@
 
 필요성
 
-**1. 서버를 기준 환경으로 통일**
+1. 서버 환경 기준으로 빌드 성공여부가 중요함
 - 개발자마다 로컬 환경(JDK, Gradle 버전 등)이 달라 빌드 결과가 다를 수 있음
 - 서버에서 빌드 성공해야 코드 통합이 완료된 것으로 판단
 - 실제로 JDK 버전 불일치로 빌드 실패를 경험
 
-**2. 서버 빌드 비용이 크지 않음**
+2. 서버 빌드 비용이 크지 않음
 - 빌드 시간: t3.medium 기준 약 1분 24초 ~ 2분
 - 메모리 사용량: 약 600~700MB
-- 서비스 운영에 부담되지 않는 수준
+- 서비스 운영에 부담되지 않는 수준이라 판단
+
+빌드 진행
+<img width="1690" height="608" alt="image" src="https://github.com/user-attachments/assets/efbcdcd9-5e99-4c6f-af44-ece3243744be" />
+
+빌드 완료
+<img width="1690" height="608" alt="image" src="https://github.com/user-attachments/assets/2ca17a29-87ab-4279-a501-35b239bf039e" />
+
 
 - [ ]  프로젝트 폴더로 이동 및 빌드
     - 프론트엔드
