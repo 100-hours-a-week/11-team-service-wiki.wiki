@@ -15,6 +15,7 @@
     *   [3.3 지원자 비교 API](#33-지원자-비교-api)
     *   [3.4 이력서 분석 API](#34-이력서-분석-api)
     *   [3.5 포트폴리오 분석 API](#35-포트폴리오-분석-api)
+    *   [3.6 저장된 공고 삭제 API](#36-저장된-공고-삭제-api)
 4.  [서비스 아키텍처 연동 및 역할](#4-서비스-아키텍처-연동-및-역할)
 5.  [HTTP 상태 코드](#5-http-상태-코드)
 6.  [에러 응답 코드](#6-에러-응답-코드)
@@ -31,6 +32,7 @@
 | **POST** | `/api/v1/applicant/compare` | 지원자 간 경쟁력 비교 분석 |
 | **POST** | `/api/v1/resume/analyze` | 이력서 AI 분석 및 피드백 제공 |
 | **POST** | `/api/v1/portfolio/analyze` | 포트폴리오 AI 분석 및 피드백 제공 |
+| **DELETE** | `/api/v1/job-posting/{job_posting_id}` | 분석 완료된 공고 데이터(메타+벡터) 삭제 |
 
 ---
 
@@ -111,6 +113,8 @@ POST /api/v1/job-posting/analyze
 
 | 필드 | 타입 | 설명 |
 | :--- | :--- | :--- |
+| `data.job_posting_id` | `number` | **채용 공고 ID** (DB 식별자) |
+| `data.is_existing` | `boolean` | **기존 데이터 존재 여부** (중복 요청 시 true) |
 | `data.company_name` | `string` | 회사명 |
 | `data.job_title` | `string` | 공고 제목 (직무명) |
 | `data.main_responsibilities` | `array` | 주요 업무 리스트 |
@@ -118,6 +122,12 @@ POST /api/v1/job-posting/analyze
 | `data.recruitment_status` | `string` | 채용 진행 상태 |
 | `data.recruitment_period` | `object` | 채용 기간 (시작/종료일) |
 | `data.ai_summary` | `string` | AI가 요약한 공고 핵심 내용 |
+
+> **💡 중복 공고 처리 (Duplicate Handling):**
+> 입력된 URL이 이미 분석된 이력이 있는 경우, 크롤링 및 AI 분석 과정을 생략하고 **DB에 저장된 최신 데이터를 즉시 반환**합니다.
+>
+> 🔗 [관련 설계 이슈: 중복 공고 처리](https://github.com/orgs/100-hours-a-week/projects/289/views/2?pane=issue&itemId=148092772&issue=100-hours-a-week%7C11-team-service-wiki%7C33)
+
 
 **요청/응답 예제**
 
@@ -145,6 +155,8 @@ curl -X POST https://api.example.com/api/v1/job-posting/analyze \
   "success": true,
   "timestamp": "2026-01-05T10:30:00Z",
   "data": {
+    "job_posting_id": 12345,
+    "is_existing": true,
     "company_name": "테크컴퍼니",
     "job_title": "백엔드 개발자",
     "main_responsibilities": [
@@ -183,7 +195,7 @@ POST /api/v1/applicant/evaluate
 | 필드 | 타입 | 필수 | 설명 |
 | :--- | :--- | :--- | :--- |
 | `user_id` | `string` | O | 평가할 사용자 ID |
-| `job_posting_id` | `string` | O | 지원할 채용 공고 ID (URL 등) |
+| `job_posting_id` | `string` | O | 지원할 채용 공고 ID |
 
 
 **Response**
@@ -207,7 +219,7 @@ curl -X POST https://api.example.com/api/v1/applicant/evaluate \
   -H "Content-Type: application/json" \
   -d '{
     "user_id": "test_user",
-    "job_posting_id": "https://example.com/job-posting/kakeao-backend"
+    "job_posting_id": 12345
   }'
 ```
 
@@ -216,7 +228,7 @@ curl -X POST https://api.example.com/api/v1/applicant/evaluate \
 ```json
 {
   "user_id" : "test_user", 
-  "job_posting_id": "https://example.com/job-posting/kakeao-backend"
+  "job_posting_id": 12345
 }
 ```
 
@@ -294,7 +306,7 @@ cURL Request Example:
 curl -X POST https://api.example.com/api/v1/applicant/compare \
   -H "Content-Type: application/json" \
   -d '{
-    "job_posting_id": "https://example.com/job-posting/kakeao-backend",
+    "job_posting_id": 12345,
     "user_id": "test_user01",
     "competitor": "test_user_02"
   }'
@@ -304,7 +316,7 @@ curl -X POST https://api.example.com/api/v1/applicant/compare \
 
 ```json
 {
-  "job_posting_id": "https://example.com/job-posting/kakeao-backend",
+  "job_posting_id": 12345,
   "user_id": "test_user01",
   "competitor": "test_user_02"
 }
@@ -385,7 +397,7 @@ curl -X POST https://api.example.com/api/v1/resume/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "user_id": "test_user",
-    "job_posting_id": "https://example.com/job-posting/kakeao-backend"
+    "job_posting_id": 12345
   }'
 ```
 
@@ -394,7 +406,7 @@ curl -X POST https://api.example.com/api/v1/resume/analyze \
 ```json
 {
   "user_id" : "test_user", 
-  "job_posting_id": "https://example.com/job-posting/kakeao-backend"
+  "job_posting_id": 12345
 }
 ```
 
@@ -448,7 +460,7 @@ curl -X POST https://api.example.com/api/v1/portfolio/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "user_id": "test_user",
-    "job_posting_id": "https://example.com/job-posting/kakeao-backend"
+    "job_posting_id": 12345
   }'
 ```
 
@@ -457,7 +469,7 @@ curl -X POST https://api.example.com/api/v1/portfolio/analyze \
 ```json
 {
   "user_id" : "test_user", 
-  "job_posting_id": "https://example.com/job-posting/kakeao-backend"
+  "job_posting_id": 12345
 }
 ```
 
@@ -472,6 +484,52 @@ curl -X POST https://api.example.com/api/v1/portfolio/analyze \
     "problem_solving_score": "복잡한 비즈니스 로직을 동시성 제어 및 캐싱 전략 등을 통해 효과적으로 해결한 점이 매우 인상적입니다.",
     "contribution_clarity_score": "팀 프로젝트 수행 시 본인이 담당한 모듈과 기술적 의사결정 과정을 구체적으로 명시하면 더욱 좋을 것입니다.",
     "technical_depth_score": "Spring Boot의 고급 기능부터 CI/CD 구축까지 핵심 기술에 대한 깊이 있는 이해와 실무 적용 능력이 우수합니다."
+  },
+  "error": null
+}
+```
+
+---
+
+<a id="36-저장된-공고-삭제-api"></a>
+### 3.6 저장된 공고 삭제 API
+
+분석 완료되어 저장된 채용 공고 데이터를 삭제합니다. 메타데이터(PostgreSQL)와 벡터 데이터(Weaviate)를 모두 정리합니다.
+
+**DELETE** `/api/v1/job-posting/{job_posting_id}`
+
+**Schema**
+
+**Request**
+
+*   **Path Parameter:**
+    *   `job_posting_id` (number): 삭제할 공고의 고유 ID
+
+**Response**
+
+| 필드 | 타입 | 설명 |
+| :--- | :--- | :--- |
+| `success` | `boolean` | 삭제 성공 여부 |
+| `data.deleted_id` | `number` | 삭제된 공고 ID |
+
+> **⚠️ 주의:** 공고 삭제 시, 해당 공고와 연관된 **"지원자 평가 기록"이나 "이력서 분석 이력"이 있다면** 정책에 따라 같이 삭제되거나(Cascade), 삭제가 거부될 수 있음을 유의해야 합니다. (기본 정책: 공고 데이터만 삭제)
+
+**요청/응답 예제**
+
+cURL Request Example:
+```bash
+curl -X DELETE https://api.example.com/api/v1/job-posting/12345 \
+  -H "Content-Type: application/json"
+```
+
+응답 (Response)
+
+```json
+{
+  "success": true,
+  "timestamp": "2026-01-05T10:30:00Z",
+  "data": {
+    "deleted_id": 12345
   },
   "error": null
 }
