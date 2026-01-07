@@ -119,7 +119,10 @@ deploy |
 
 ## ERD
 > ERD 이미지 또는 링크 삽입
-
+<img width="5160" height="3522" alt="image" src="https://github.com/user-attachments/assets/1a079158-eecc-412d-9160-3b47a011cfde" />
+<br />
+erdcloud 링크
+https://www.erdcloud.com/d/DQsgxjW8o72fiTCWg
 <br />
 
 ## API
