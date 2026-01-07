@@ -118,7 +118,7 @@ deploy |
 <br />
 
 ## ERD
-> ERD 이미지 또는 링크 삽입
+> - [1단계 백엔드 테이블 정의서 및 설계 근거](1단계-백엔드-테이블-정의서-및-설계-근거)
 <br />
 erdcloud 링크
 https://www.erdcloud.com/d/DQsgxjW8o72fiTCWg
