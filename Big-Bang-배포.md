@@ -51,6 +51,7 @@
 
 <!-- notionvc: 129a379f-58b8-4949-b828-d63ab589a3aa -->
 ## 2. **배포 프로세스 설계**
+
 ### INFO
 
 배포 담당자: 클라우드 리더 (sol)
@@ -79,9 +80,7 @@
 - [ ]  git clone
     
     <aside>
-    💡
-    
-    git clone시 remote origin 주소는 자동으로 추가됨.
+    💡  git clone시 remote origin 주소는 자동으로 추가됨.
     
     </aside>
     
@@ -158,8 +157,9 @@
     ```
     
 
-### 2-2. 빌드 (수동 CI)
-### 필요성
+### 2-2. 빌드 (수동 통합)
+
+필요성
 
 - 개인 로컬에서 빌드가 된다고 해서 신뢰할 수 없음
 - 서버 환경에서 빌드가 되어야 진짜 코드 통합이 완성된 것
@@ -171,6 +171,9 @@
         ```bash
         # 프론트엔드 프로젝트 디렉토리로 이동
         $ cd /home/ubuntu/frontend
+        
+        # git 최신화 
+        $ git pull
         
         # 디펜던시 설치
         $ npm install
@@ -185,6 +188,9 @@
         # 백엔드 프로젝트 디렉토리로 이동
         $ cd /home/ubuntu/backend
         
+        # git 최신화 
+        $ git pull
+        
         # 빌드
         $ ./gradlew build
         ```
@@ -194,6 +200,9 @@
         ```bash
         # 프론트엔드 프로젝트 디렉토리로 이동
         $ cd /home/ubuntu/fastAPI
+        
+        # git 최신화 
+        $ git pull
         
         # 가상 환경 생성
         $ python3 -m venv .venv
@@ -212,9 +221,9 @@
 - [ ]  각 프로젝트별 빌드 성공 여부를 확인합니다.
     - [ ]  빌드 과정에서 에러가 0개인가?
     - [ ]  빌드 과정에서 경고는 10개 이하인가?
-    - [ ]  빌드 파일이 생성이 되었는가?절
+    - [ ]  빌드 파일이 생성이 되었는가?
 
-### 2-3. 실행 (수동 CD)
+### 2-3. 실행 (수동 배포)
 
 - [ ]  실행 및 실행 확인
     - 프론트엔드
@@ -354,84 +363,31 @@
             ```
             
 
-### 2-6. 재배포 시 가이드
+### 2-6. 신규 버전 배포 시 가이드
 
-- 프론트엔드
-    
-    ```bash
-    # 프로젝트 디렉토리로 이동
-    $ cd /home/ubuntu/frontend
-    
-    # git 최신화
-    $ git pull
-    
-    # 실행 중인 어플리케이션 프로세스 종료
-    $ pkill -f serve
-    
-    # 디펜던시 설치
-    $ npm install
-    
-    # 빌드
-    $ npm run build
-    
-    # 실행
-    $ nohup npx serve build -l 3000 > frontend.log 2>&1 &
-    
-    # 실행 확인
-    $ ps aux | grep serve
-    
-    ```
-    
-- 백엔드
-    
-    ```bash
-    # 프로젝트 디렉토리로 이동
-    $ cd /home/ubuntu/backend
-    
-    # git 최신화
-    $ git pull
-    
-    # 실행 중인 어플리케이션 프로세스 종료
-    $ pkill -f ${jar 파일 명}.jar
-    
-    # 빌드
-    $ ./gradlew build
-    
-    # 실행 
-    $ nohup java -jar build/libs/${프로젝트 명}.jar > backend.log 2>&1 &
-    
-    # 실행 확인
-    $ ps aux | grep java
-    ```
-    
-- fastAPI
-    
-    ```bash
-    # 프론트엔드 프로젝트 디렉토리로 이동
-    $ cd /home/ubuntu/fastAPI
-    
-    # 실행 중인 어플리케이션 프로세스 종료
-    $ sudo kill -9 $(sudo lsof -t -i :8000)
-    
-    # git 최신화
-    $ git pull
-    
-    # 가상환경 실행
-    $ source .venv/bin/activate
-    
-    # 디펜던시 설치
-    $ python -m pip install --upgrade pip
-    $ pip install -r requirements.txt
-    
-    # 서버 설치 
-    $ pip install fastapi uvicorn
-    
-    # 실행
-    $ nohup .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 > fastapi.log 2>&1 &
-    
-    # 실행 확인 
-    $ ps aux | grep uvicorn
-    ```
+1. 아래 명령어를 사용해 실행 중인 어플리케이션 프로세스를 종료
+    - 프론트엔드
+        
+        ```bash
+        # 실행 중인 어플리케이션 프로세스 종료
+        $ pkill -f serve
+        ```
+        
+    - 백엔드
+        
+        ```bash
+        # 실행 중인 어플리케이션 프로세스 종료
+        $ pkill -f ${jar 파일 명}.jar
+        ```
+        
+    - fastAPI
+        
+        ```bash
+        # 실행 중인 어플리케이션 프로세스 종료
+        $ sudo kill -9 $(sudo lsof -t -i :8000)
+        ```
+        
+2. `2-2. 빌드` , `2-3. 실행` `2-4. 서버 응답 확인` 을 순차적으로 수행하고 에러 발생 시 `2-5. 트러블 슈팅` 을 참고해 해결
 
 ## 3. EC2 인스턴스 타입 선정 기준 (T2 / T3, micro / small / medium)
 
