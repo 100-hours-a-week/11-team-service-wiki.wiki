@@ -2,111 +2,113 @@
 
 ### 1. 도입 배경 및 도구 선택
 
-1-1. CI(지속적 통합) 도입 배경 및 목적
+### 1-1. CI(지속적 통합) 도입 배경 및 목적
 
-1. 잠재 에러 조기 발견 및 조치: 빌드, 테스트 수행을 통한 에러 사항 검토 및 수정
-2. 코드의 일관성 및 품질 향상: 정적 코드 분석을 통한 컨벤션 준수 여부 확인 및 수정
-3. 테스트 수행 시간 절감: 테스트 방식의 수동에서 자동으로의 전환으로 수행 시간 단축
-4. 프로덕션 환경 보호: 운영 환경으로의 배포 전 발생 가능한 처리
+1. **잠재 에러 조기 발견 및 조치**: 빌드, 테스트 수행을 통한 에러 사항 검토 및 수정
+2. **코드의 일관성 및 품질 향상**: 정적 코드 분석을 통한 컨벤션 준수 여부 확인 및 수정
+3. **테스트 수행 시간 절감**: 테스트 방식의 수동에서 자동으로의 전환으로 수행 시간 단축
+4. **프로덕션 환경 보호**: 운영 환경으로의 배포 전 발생 가능한 처리
 
-1-2. CI 도구 결정
+### 1-2. CI 도구 결정
 
-- 사용할 도구: github actions
-- github actions 사용의 이유
-    1. 빠른 도입 가능성: 두 팀원에게 모두 익숙한 스택으로 빠른 배포를 목적으로 하는 1차 출시 적용에 적합 
-    2. 연계 용이성: 팀이 사용하는 github에서 사용되어 별도의 연동 단계 필요 없이 간단하고 빠르게 구축 가능
-    3. 규모의 적합성: 복잡한 로직 혹은 다양한 플러그인을 필요로 하지 않는 규모의 프로젝트로 타 도구의 확장 기능없이 Github Actions만으로도 충분. 
+- 사용할 도구: **github actions**
+- **github actions 사용의 이유**
+    1. **빠른 도입 가능성**: 두 팀원에게 모두 익숙한 스택으로 빠른 배포를 목적으로 하는 1차 출시 적용에 적합 
+    2. **연계 용이성**: 팀이 사용하는 github에서 사용되어 별도의 연동 단계 필요 없이 간단하고 빠르게 구축 가능
+    3. **규모의 적합성**: 복잡한 로직 혹은 다양한 플러그인을 필요로 하지 않는 규모의 프로젝트로 타 도구의 확장 기능없이 Github Actions만으로도 충분. 
 
 ## 2. 파이프라인 설계
 
-2-1. 파이프라인 구성 개요 - 각 단계의 필요성 및 목적
+### 2-1. 파이프라인 구성 개요 - 각 단계의 필요성 및 목적
 
-- 빌드(테스트 제외)
+- **빌드(테스트 제외)**
     - 일관되고 정리된 환경에서의 빌드 테스트로 코드 통합 성공 여부 확인 및 에러 해결
     - 테스트를 위한 선행 단계
-- 테스트
+- **테스트**
     - 병합 전 업데이트된 소스 코드의 정상 동작 확인 및 수정
     - 기존 코드와의 병합 후 코드의 정상 동작 확인 및 수정
-- 정적 분석
+- **정적 분석**
     - 유지보수성 증대를 위한 코드 품질 검사 및 향상
-- 산출물 저장
+- **산출물 저장**
     - 버전 다운그레이드 시 빠른 롤백을 목적으로 저장
 
-2-2. 파이프라인 구성 및 명세
+### 2-2. 파이프라인 구성 및 명세
 
-- 빌드(테스트 제외)
-    - 수행 조건: main, release, develop 브랜치로의 pr 생성 시 수행
-    - 성공 조건:
-        - 결과물 생성 여부: 결과물 미생성 시 실패 처리
-        - 빌드 시간 제한: 소요 시간 5분 초과 시 실패 처리
-        - 의존성 설치 성공 여부: npm install, gradle build 성공
-    - 사용 도구 및 명령어
-        - 프론트엔드: npm 명령어로 vite 실행
-            
-            ```bash
-            $ npm run build
-            ```
-            
-        - 백엔드: gradle 명령어로 빌드
-            
-            ```bash
-            $ ./gradlew build -x test
-            ```
-            
-- 테스트
-    - 수행 조건:
-        - feature 브랜치에 커밋 시 단위 테스트 수행
-        - main, release, develop 브랜치로의 pr 생성 시 통합 테스트 수행
-    - 성공 조건:
-        - MVP (1차 출시)의 경우 성공 기준치로서의 테스트 커버리지 조건 생략, 테스트 커버리지 값 확인에 의의
-        - 이후 성공 기준치 %를 50, 80으로 올려 머지 조건 수립
-    - 사용 도구 및 명령어:
-        - 프론트엔드: npm이 명령어로 jest 실행
-            
-            ```bash
-            $ npm test 
-            ```
-            
-        - 백엔드: gradle 명령어로 테스트
-            
-            ```bash
-            $ ./gradlew test
-            ```
-            
-            ```bash
-            $ ./gradlew integrationTest
-            ```
-            
-            - 테스트 커버리지 확인을 위한 jacoco 사용
-                
-                ```bash
-                $ ./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0
-                ```
-                
-- 정적 분석
-    - 수행 조건: main, release, develop 브랜치로의 pr 생성 시
-    - 성공 조건:
-        - warning 발생에도 머지는 가능하나 수정 지향
-    - 사용 도구:
-        - 프론트엔드
-            - eslint, prettier
-            - 프론트엔드의 표준화된 정적 분석 도구
-        - 백엔드
-            - sonar cloud
-            - PMD, CheckStyle, SonarQube, SonarCloud 비교 페이지(하위 페이지 생성)
+- 빌드(Build)
+    
+    (표1) 빌드 단계 명세
+
+    | 구분 | 내용 |
+    | --- | --- |
+    | **수행 조건** | main, release, develop 브랜치로의 PR 생성 시 수행 |
+    | **입력 (Input)** | **PR 또는 커밋된 소스 코드**<br>- 프론트엔드: `app/frontend/**`<br>- 백엔드: `app/backend/**`<br><br>**의존성 정의 파일**<br>- 프론트엔드: `package.json`, `package-lock.json`<br>- 백엔드: `build.gradle`, `settings.gradle`<br><br>**실행 환경**<br>- 프론트엔드: Node.js (LTS)<br>- 백엔드: Java (JDK 17+) |
+    | **처리 (Process)** | **프론트엔드 빌드**<br>- npm 명령어로 Vite 실행<br>- `npm run build`<br><br>**백엔드 빌드 (테스트 제외)**<br>- Gradle 명령어로 빌드<br>- `./gradlew build -x test` |
+    | **출력 (Output)** | - 프론트엔드 산출물: `dist/**`<br>- 백엔드 산출물: `build/libs/*.jar`<br>- 공통: GitHub Actions Workflow 로그 |
+    | **실패 조건** | - 빌드 실패<br>- 결과물 미생성<br>- 빌드 시간 5분 초과 |
+
+- 테스트(Test)
+    
+    (표2) 테스트 단계 명세
+    
+    | 구분 | 내용 |
+    | --- | --- |
+    | **수행 조건** | feature 브랜치 커밋 시 단위 테스트 수행<br>main, release, develop 브랜치로의 PR 생성 시 통합 테스트 수행 |
+    | **입력 (Input)** | - 빌드된 애플리케이션 코드<br>- 테스트 코드<br>- 테스트 설정 및 커버리지 임계값 (`COVERAGE_MIN`)<br>※ 커버리지 정책은 표3 참고 |
+    | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0` |
+    | **출력 (Output)** | - 테스트 결과 리포트 (JUnit XML)<br>- 커버리지 리포트 (JaCoCo HTML/XML)<br>- 실패 시 테스트 실패 로그 및 스택트레이스 |
+    | **실패 조건** | - 테스트 실패<br>- 커버리지 검증 실패 (임계값 적용 시) |
+
+    
+    (표3) 커버리지 정책 단계별 적용
+    
+    | 단계 | COVERAGE_MIN | 목적 | 머지 조건 |
+    | --- | --- | --- | --- |
+    | MVP(1차 출시) | 0.0 | 커버리지 측정 및 가시화 | 미적용 |
+    | 안정화 단계 | 0.5 | 기본 품질 확보 | 미달 시 머지 불가 |
+    | 고도화 단계 | 0.8 | 품질 게이트 강화 | 미달 시 머지 불가 |
+
+- 정적 분석(Static Analysis)
+    - 사용 도구 선택 근거:
+        - PMD, CheckStyle, SonarQube, SonarCloud 비교 페이지(하위 페이지 생성)
+    
+    (표4) 정적 분석 단계 명세
+    
+    | 구분 | 내용 |
+    | --- | --- |
+    | **수행 조건** | main, release, develop 브랜치로의 PR 생성 시 |
+    | **입력 (Input)** | 소스 코드<br>정적 분석 규칙 설정 파일<br>- 프론트엔드: `.eslintrc`, `.prettierrc`<br>- 백엔드: `sonar-project.properties` |
+    | **처리 (Process)** | - 프론트엔드: ESLint, Prettier 실행<br>- 백엔드: SonarCloud 분석 |
+    | **출력 (Output)** | - 린트/포맷 검사 결과<br>- SonarCloud 분석 리포트 (URL)<br>※ 코드 스멜, 버그, 취약점, 커버리지 포함 |
+    | **실패 조건** | - 분석 도중 실행 오류 발생 시 실패<br>- Warning 발생은 허용하며 머지 차단 조건은 아님 |
+
 - 산출물 저장
-    - 수행 조건: main, release, develop 브랜치로의 pr 생성 및 빌드, 테스트, 정적 분석 통과 시 수행
-    - 저장 조건:
-        1. main에 올라온 pr 빌드 생성물: 정식 릴리즈 버전으로, 아카이빙을 목적으로 장기 보관
-        2. QA 시기 release 브랜치에 올라온 pr 빌드 생성물: 롤백 시 사용될 소스로  Github에 30일 보관 → 프로젝트 계획 상 1일 주기로 업데이트 되기에 더 오랜 시간 동안의 보관은 불필요할 것으로 보임
-        3. 개발 시기에 develop 브랜치에 올라온 pr 빌드 생성물: Github에 90일 보관
+    
+    (표5) 산출물 저장 단계 명세
+    
+    | 구분 | 내용 |
+    | --- | --- |
+    | **수행 조건** | main, release, develop 브랜치로의 PR 생성 후<br>빌드, 테스트, 정적 분석을 모두 통과한 경우 |
+    | **입력 (Input)** | Build, Test, Static Analysis 단계를 모두 통과한 산출물 |
+    | **처리 (Process)** | - GitHub Actions Artifact 업로드<br>- 저장 위치 및 보관 기간은 표6 참고 |
+    | **출력 (Output)** | GitHub Actions → Workflow Run → Artifacts에 저장된 산출물 |
+    | **저장 대상** | - 프론트엔드: `dist/**` (zip)<br>- 백엔드: `build/libs/*.jar` |
 
-2-3. 파이프라인 다이어그램
+    
+    (표6) 산출물 보관 정책
+    
+    | 브랜치 | 산출물 목적 | 저장 위치 | 보관 기간 |
+    | --- | --- | --- | --- |
+    | main | 정식 릴리즈, 장기 아카이빙 | S3 | 장기 보관 |
+    | release | QA 및 롤백 대응 | GitHub Actions Artifacts | 30일<br>※ 프로젝트 특성상 1일 주기 업데이트로 장기 보관 불필요 |
+    | develop | 개발 중간 산출물 | GitHub Actions Artifacts | 90일 |
+
+
+### 2-3. 파이프라인 다이어그램
 
 - 프론트엔드
     
-<img width="740" height="1141" alt="CI 파이프라인 drawio" src="https://github.com/user-attachments/assets/25a22518-d1e4-47b1-aa7a-8aa89f608ecc" />
+<img width="500" alt="CI 파이프라인 drawio" src="https://github.com/user-attachments/assets/9c741947-a0be-495d-8c7a-c9250e801677" />
     
 - 백엔드
     
-<img width="711" height="1141" alt="CI 파이프라인 drawio 복사본" src="https://github.com/user-attachments/assets/b20717c4-7577-4c19-9046-cd69c5debbf1" />
+<img width="500"  alt="CI 파이프라인 drawio 복사본" src="https://github.com/user-attachments/assets/9ea8dd58-cebc-4484-885f-f316f89fbd29" />
