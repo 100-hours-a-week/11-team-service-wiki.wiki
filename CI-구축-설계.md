@@ -59,9 +59,10 @@
     | --- | --- |
     | **수행 조건** | feature 브랜치에 커밋 시 단위 테스트 수행<br>main, release, develop 브랜치로의 PR 생성 시 통합 테스트 수행 |
     | **입력 (Input)** | **애플리케이션 코드**<br>- 프론트엔드: `app/frontend/src/**`<br>- 백엔드: `app/backend/src/main/**`<br><br>**테스트 코드**<br>- 백엔드 단위 테스트: `app/backend/src/test/**`<br>- 백엔드 통합 테스트: `app/backend/src/integrationTest/**`<br><br>**테스트 설정 및 커버리지 임계값 (`COVERAGE_MIN`)**<br>- 커버리지 정책은 표3(커버리지 정책 단계별 적용) 참고 |
-    | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- Gradle 명령어 사용, JUnit 기반 테스트 수행<br>- `test`, `integrationTest` 태스크 사용<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0` |
-    | **출력 (Output)** | **테스트 결과 리포트 (JUnit XML)**<br>- `app/backend/build/test-results/**`<br>- `app/backend/build/reports/tests/**` (HTML)<br><br>**커버리지 리포트 (JaCoCo HTML)**<br>- `app/backend/build/reports/jacoco/test/html/**`<br><br>실패 시 테스트 실패 로그 및 스택트레이스 |
+    | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- Gradle 명령어 사용, JUnit 기반 테스트 수행<br>- Gradle `test`, `integrationTest` 태스크 사용<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0` |
+    | **출력 (Output)** | **프론트엔드**<br>- 테스트 결과 및 커버리지 리포트: `app/frontend/coverage/**`<br><br>**백엔드**<br>- 테스트 결과 리포트 (JUnit XML)<br>&nbsp;&nbsp;- `app/backend/build/test-results/**`<br>&nbsp;&nbsp;- `app/backend/build/reports/tests/**` (HTML)<br><br>- 커버리지 리포트 (JaCoCo HTML)<br>&nbsp;&nbsp;- `app/backend/build/reports/jacoco/test/html/**`<br><br>**공통**<br>- 실패 시 테스트 실패 로그 및 스택트레이스 |
     | **실패 조건** | - 테스트 실패<br>- 커버리지 검증 실패 (임계값 적용 시) |
+
 
 
 
@@ -128,6 +129,8 @@
     | main | 정식 릴리즈, 장기 아카이빙 | S3 | 장기 보관 |
     | release | QA 및 롤백 대응 | GitHub Actions Artifacts | 30일<br>※ 프로젝트 특성상 1일 주기 업데이트로 장기 보관 불필요 |
     | develop | 개발 중간 산출물 | GitHub Actions Artifacts | 90일 |
+
+     ※ main 브랜치 산출물은 정식 릴리즈 자산으로 간주하며, GitHub Actions Artifacts의 보관 정책 한계를 고려해 장기 보관이 가능한 S3에 저장한다.
 
 
 ### 2-3. 파이프라인 다이어그램
