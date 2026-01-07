@@ -19,7 +19,7 @@
 
 ## 2. 파이프라인 설계
 
-### 2-1. 파이프라인 구성 개요 - 각 단계의 필요성 및 목적
+### 2-1. 파이프라인 구성 배경 - 단계별 필요성 및 목적
 
 - **빌드(테스트 제외)**
     - 일관되고 정리된 환경에서의 빌드 테스트로 코드 통합 성공 여부 확인 및 에러 해결
@@ -29,6 +29,11 @@
     - 기존 코드와의 병합 후 코드의 정상 동작 확인 및 수정
 - **정적 분석**
     - 유지보수성 증대를 위한 코드 품질 검사 및 향상
+       - 버그가 발생 가능 코드 발견
+       - 코드 컨벤션 위반 여부 확인
+       - 오타 검토
+       - 미사용 코드 발견
+       - 잠재적 보안 취약점 발견
 - **산출물 저장**
     - 버전 다운그레이드 시 빠른 롤백을 목적으로 저장
 
@@ -52,7 +57,7 @@
     
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** | feature 브랜치 커밋 시 단위 테스트 수행<br>main, release, develop 브랜치로의 PR 생성 시 통합 테스트 수행 |
+    | **수행 조건** |  - feature 브랜치 커밋 시 단위 테스트 수행<br> - main, release, develop 브랜치로의 PR 생성 시 통합 테스트 수행 |
     | **입력 (Input)** | - 빌드된 애플리케이션 코드<br>- 테스트 코드<br>- 테스트 설정 및 커버리지 임계값 (`COVERAGE_MIN`)<br>※ 커버리지 정책은 표3 참고 |
     | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0` |
     | **출력 (Output)** | - 테스트 결과 리포트 (JUnit XML)<br>- 커버리지 리포트 (JaCoCo HTML/XML)<br>- 실패 시 테스트 실패 로그 및 스택트레이스 |
@@ -68,33 +73,53 @@
     | 고도화 단계 | 0.8 | 품질 게이트 강화 | 미달 시 머지 불가 |
 
 - 정적 분석(Static Analysis)
-    - 사용 도구 선택 근거:
-        - PMD, CheckStyle, SonarQube, SonarCloud 비교 페이지(하위 페이지 생성)
-    
-    (표4) 정적 분석 단계 명세
+    - 도구 선택 근거:
+        
+        (표4) PMD/CheckStyle, SonarQube/SonarCloud 비교
+        
+        | 구분 | PMD / CheckStyle | Sonar (SonarQube / SonarCloud) |
+        | --- | --- | --- |
+        | 도구 성격 | 개별 규칙 기반 정적 분석 도구 | 정적 분석 결과를 통합 관리하는 품질 관리 플랫폼 |
+        | 분석 결과 표현 | 경고 로그 중심 출력 | Bug, Code Smell, 보안 이슈 등 유형별 구조화된 결과 제공 |
+        | 분석 결과 활용성 | 문제 맥락 파악 및 개선 가이드 제공에 한계 | 문제 원인, 위험 요소, 개선 방법에 대한 설명 제공 |
+        | 품질 관리 관점 | 단발성 분석 도구 | 대시보드 기반 지속적 품질 흐름 관리 |
+        | CI 파이프라인 적합성 | 보조 도구로 활용 | PR 기반 품질 검증 및 merge 제어에 적합 |
+        
+        (표5) SonarQube, SonarCloud 비교
+        
+        | 구분 | SonarQube | SonarCloud |
+        | --- | --- | --- |
+        | 서버 구축 | 필요 | 불필요 |
+        | 운영 부담 | 높음 | 낮음 |
+        | GitHub 연동 | 별도 설정 필요 | 기본 제공 |
+        | 프로젝트 규모 적합성 | 중·대규모 프로젝트에 적합 | 소·중규모 프로젝트에 적합 |
+        | 본 과제 적합성 | 상대적으로 낮음 | 상대적으로 높음 |
+        - 비교 분석 결과 PMD/CheckStyle보다는 Sonar 계열 서비스를, Sonar 계열 서비스 중에서도 Sonar Cloud가 본 프로젝트에 가장 적합하다는 판단을 하여 이를 사용하기로 결정
+
+    (표6) 정적 분석 단계 명세
     
     | 구분 | 내용 |
     | --- | --- |
     | **수행 조건** | main, release, develop 브랜치로의 PR 생성 시 |
     | **입력 (Input)** | 소스 코드<br>정적 분석 규칙 설정 파일<br>- 프론트엔드: `.eslintrc`, `.prettierrc`<br>- 백엔드: `sonar-project.properties` |
     | **처리 (Process)** | - 프론트엔드: ESLint, Prettier 실행<br>- 백엔드: SonarCloud 분석 |
-    | **출력 (Output)** | - 린트/포맷 검사 결과<br>- SonarCloud 분석 리포트 (URL)<br>※ 코드 스멜, 버그, 취약점, 커버리지 포함 |
+    | **출력 (Output)** | - 프론트엔드: 린트/포맷 검사 결과<br>- 백엔드: SonarCloud 분석 리포트 (URL)<br>※ 코드 스멜, 버그, 취약점, 커버리지 포함 |
     | **실패 조건** | - 분석 도중 실행 오류 발생 시 실패<br>- Warning 발생은 허용하며 머지 차단 조건은 아님 |
 
 - 산출물 저장
     
-    (표5) 산출물 저장 단계 명세
+    (표7) 산출물 저장 단계 명세
     
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** | main, release, develop 브랜치로의 PR 생성 후<br>빌드, 테스트, 정적 분석을 모두 통과한 경우 |
+    | **수행 조건** |  - main, release, develop 브랜치로의 PR 생성 후<br> - 빌드, 테스트, 정적 분석을 모두 통과한 경우 |
     | **입력 (Input)** | Build, Test, Static Analysis 단계를 모두 통과한 산출물 |
-    | **처리 (Process)** | - GitHub Actions Artifact 업로드<br>- 저장 위치 및 보관 기간은 표6 참고 |
+    | **처리 (Process)** | - GitHub Actions Artifact 업로드<br>- 저장 위치 및 보관 기간은 표8 참고 |
     | **출력 (Output)** | GitHub Actions → Workflow Run → Artifacts에 저장된 산출물 |
     | **저장 대상** | - 프론트엔드: `dist/**` (zip)<br>- 백엔드: `build/libs/*.jar` |
 
     
-    (표6) 산출물 보관 정책
+    (표8) 산출물 보관 정책
     
     | 브랜치 | 산출물 목적 | 저장 위치 | 보관 기간 |
     | --- | --- | --- | --- |
