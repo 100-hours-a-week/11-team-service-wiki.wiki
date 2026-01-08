@@ -35,8 +35,11 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| 이름 (예: void.yeon) | 백엔드 | - |
-| 이름 | 프론트엔드 | - |
+| liam.hwang | AI | - |
+| beemo.lee | CLOUD | - |
+| sol.kim | CLOUD | - |
+| daisy.chae | BE | - |
+| pete.nam | BE | - |
 
 <br>
 
