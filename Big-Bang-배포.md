@@ -18,7 +18,7 @@
 - **확장성에 대한 고려**: 향후 트래픽 증가에 따른 인프라 확장에 대한 대비
 - **개발, 운영 환경 분리**: 개발 환경과 프로덕션 환경의 분리
 
-**3. [AWS 사용 이유](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/AWS-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0__)**
+**3. [AWS 사용 이유](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/AWS-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)**
 
 **3. Big Bang 배포 선택 이유**
 
