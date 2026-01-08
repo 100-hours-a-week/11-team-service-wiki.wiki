@@ -232,6 +232,11 @@ EC2 접속 정보(호스트, 사용자명, SSH 키), Discord 웹훅 URL 등 민�
 
 추후 작성 예정 
 
+### 8-4. 파이프라인 다이어그램
+ 
+<img width="700" alt="제목 없는 다이어그램-3단계_Continuous Deployment drawio (2)" src="https://github.com/user-attachments/assets/fc0e0792-c82b-46bb-813c-cdd4f963db8d" />
+
+
 ---
 
 ### 9. 배포 시나리오
