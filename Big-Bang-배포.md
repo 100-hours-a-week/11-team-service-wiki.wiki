@@ -129,6 +129,12 @@ MVP단계에서는 피드백을 수집하기 위함으로써 개발팀이 언제
 ### **1-3. AWS 사용 이유**
 
 ### **1. 대표 CSP 6사 비교 결과**
+|Q3 2025 글로벌 클라우드 시장 점유율 랭킹|2023 국내 클라우드 서비스 이용 비중 랭킹|
+|--|--|
+|<div align="center"><img width="500" alt="Group_1" src="https://github.com/user-attachments/assets/b817ab48-1e3b-4c6e-a11a-b1411a41c498" /></div>|<div align="center"><img width="400" alt="Group_1" src="https://github.com/user-attachments/assets/0a1ae067-ea1e-4301-a331-8acfe5c20391" /></div>|
+|https://www.statista.com/chart/18819/worldwide-market-share-of-leading-cloud-infrastructure-service-providers/|과학기술정보통신부가 발표한 ‘2023 부가통신사업 실태조사’ 자료에 따른 국내 클라우드 서비스 시장 점유율이다.  <출처=연합>|
+
+Q3 2025 글로벌 클라우드 시장 점유율 랭킹과 2023 국내 클라우드 서비스 이용 비중 랭킹을 참고하여 글로벌 랭킹 top 3사와 국내 클라우드 top 3사의 각 특징을 알아보고 장단점을 비교했다. 
 
 AWS
 
@@ -178,7 +184,7 @@ KT 클라우드
 - 안정적인 네트워크 품질 및 공공기관 구축 사례 풍부
 - 공공기관, 금융기관, 엔터프라이즈 고객에 적합
 
-대표적인 CSP 6사의 특징을 조사·비교한 결과, 본 프로젝트는 **스타트업 컨셉의 MVP 개발**이라는 특성을 고려하여 AWS, Azure, GCP, 네이버 클라우드, NHN 클라우드를 주요 후보로 선정하였다.
+대표적인 CSP 6사의 특징을 조사·비교한 결과, 본 프로젝트의 **스타트업 컨셉의 MVP 개발**이라는 특성에 부합하는 AWS, Azure, GCP, 네이버 클라우드, NHN 클라우드를 주요 후보로 선정하였다.
 
 서비스 및 기술 스택 특성을 검토한 결과, 본 프로젝트는 **마이크로소프트 소프트웨어나 네이버 서비스와의 연계 요소가 없는 구조**로, Azure와 네이버 클라우드가 가지는 고유한 강점을 충분히 활용하기 어렵다고 판단했다.
 
