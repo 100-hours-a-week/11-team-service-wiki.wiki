@@ -13,7 +13,7 @@
 2-3. [배포 프로세스 설계](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#2-3-%EB%B0%B0%ED%8F%AC-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%84%A4%EA%B3%84) <br>
 2-4. [구성도 작성](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#2-4-%EA%B5%AC%EC%84%B1%EB%8F%84-%EC%9E%91%EC%84%B1) <br>
 
-1. 도입 배경 및 한계 분석
+## 1. 도입 배경 및 한계 분석
 
 ### 1-1. 도입 배경
 
