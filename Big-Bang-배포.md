@@ -352,12 +352,15 @@ Caddy
 
 웹서버는 어플리케이션 로직을 수행하기보다 클라이언트로부터의 요청을 안정적으로 수용하고 백엔드 시스템을 보호하는 역할을 하는 것이 올바른 책임 분리라고 생각했다.
 
-웹서버로서 정적 파일 제공 성능이 우수하고 https 및 리버스 프록시 기능을 수행해 어플리케이션 보안을 강화하고 이후 서비스의 트래픽이 높아졌을 때에도 높은 성능으로 원활하게 동작하기를 기대했다.
+웹서버로서 정적 파일을 원활히 제공하고 https 및 리버스 프록시 기능을 수행해 어플리케이션 보안을 강화하고 이후 서비스의 트래픽이 높아졌을 때에도 높은 성능으로 원활하게 동작하기를 기대했다.
 
-성능 비교를 위한 기준으로 평균 응답 지연시간과 시간 당 처리 요청량 그리고 메모리 사용량으로 삼았으며 조사 결과 아래와 같은 결과를 확인할 수 있었다. 
+성능 비교를 위한 기준으로 평균 응답 지연시간과 시간 당 처리 요청량 그리고 메모리 사용량으로 삼았으며 관련 자료 조사 결과 아래와 같은 결과를 확인할 수 있었다. 
 
-<img width="576" alt="caddy_static_max_mem" src="https://github.com/user-attachments/assets/e6d80024-4cbb-4694-ac4c-35bd8e4a1e66" />
-<img width="576" alt="caddy_static_max_mem" src="https://github.com/user-attachments/assets/b5205edc-48aa-4fee-8189-96c3bac9c19a" />
+|평균 응답 지연시간, 처리량 비교|최대 시스템 메모리 사용량 비교|
+|--|--|
+|<img width="576" alt="caddy_static_max_mem" src="https://github.com/user-attachments/assets/e6d80024-4cbb-4694-ac4c-35bd8e4a1e66" />|<img width="576" alt="caddy_static_max_mem" src="https://github.com/user-attachments/assets/b5205edc-48aa-4fee-8189-96c3bac9c19a" />|
+|https://community.traefik.io/t/traefik-performance-lags-behind-nginx-and-caddy/28919/4|https://www.net7.be/blog/article/caddy_vs_nginx_vs_apache.html|
+
 Nginx는 Apache, Traefik, Haproxy와 비교했을 때 가장 낮은 응답 지연 시간 값을 보였으며 처리량에서는 가장 우수한 값을 내는 것을 보여주는 자료이다. 
 두 번째 자료에서는 Apache, Caddy와 비교하였을 때 가장 적은 메모리 사용량을 보이는 것을 확인할 수 있었다. 
 
