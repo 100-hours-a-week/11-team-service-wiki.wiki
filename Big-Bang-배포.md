@@ -6,7 +6,7 @@
 1-1. [도입 배경](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#1-1-%EB%8F%84%EC%9E%85-%EB%B0%B0%EA%B2%BD) <br>
 1-2. [클라우드 도입 이유](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#1-2-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%8F%84%EC%9E%85-%EC%9D%B4%EC%9C%A0) <br>
 1-3. [AWS 사용 이유](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#1-3-aws-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0) <br>
-### 1-4. Big Bang 배포 선택 이유 및 한계 분석 <br>
+1-4. Big Bang 배포 선택 이유 및 한계 분석 <br>
 2. [빅뱅 배포](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#2-%EB%B9%85%EB%B1%85-%EB%B0%B0%ED%8F%AC) <br>
 2-1. [EC2 인스턴스 타입 선정 기준](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#2-1-ec2-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%ED%83%80%EC%9E%85-%EC%84%A0%EC%A0%95-%EA%B8%B0%EC%A4%80-t2--t3-micro--small--medium) <br>
 2-2. [웹서버 선택 근거](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC#2-2-%EC%9B%B9%EC%84%9C%EB%B2%84-%EC%84%A0%ED%83%9D-%EA%B7%BC%EA%B1%B0) <br>
@@ -205,7 +205,7 @@ KT 클라우드
 
 이상의 이유를 종합하여, 본 프로젝트는 **기술적 안정성, 일정 적합성, 풍부한 사례 축적도 기반 에러 대응의 안정성, 예산 효율성 측면에서 가장 합리적인 선택지로 판단되는 AWS를 최종 CSP로 선정**하였다.
 
-**1-3. Big Bang 배포 선택 이유 및 한계 분석**
+### **1-4. Big Bang 배포 선택 이유 및 한계 분석**
 
 - **빠른 구축 우선**: 2주 내 MVP 출시를 위해 복잡한 배포 파이프라인 구축보다 빠른 배포가 중요
 - **예상 일일 배포량**: 1~2건으로 배포 주기가 짧을 것으로 예상
