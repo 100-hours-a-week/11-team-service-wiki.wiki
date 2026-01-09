@@ -278,6 +278,18 @@ KT 클라우드
 - Spring Boot와 MySQL 실행으로 small 이상의 사양 필요
 - 프론트엔드, 백엔드, fastapi, MySQL 감당을 위해 t2보다는 t3 선택하는 것이 안전
 
+### 검증 
+
+**왜 인스턴스 타입을 선정해야 하는가?**
+
+목표 최대 동시접속자 10명을 기준으로, 서버가 최소한 이 부하를 안정적으로 견딜 수 있어야 한다고 판단했습니다. 그러나 각 인스턴스 타입별로 실제 어느 정도의 부하를 감당할 수 있는지는 공식 문서만으로 알 수 없습니다.
+
+따라서 간단한 백엔드(Spring) + 데이터베이스(Mysql) 구조에서 **회원가입 API 부하테스트**를 진행하여 각 인스턴스의 한계 지점을 직접 측정하고 모니터링했습니다.
+<img width="1800" height="795" alt="2026-01-09_11 45 41" src="https://github.com/user-attachments/assets/328a56f8-3b4a-473e-9846-c60e3588cb03" />
+<img width="1800" height="795" alt="스크린샷 2026-01-09 오전 11 21 21" src="https://github.com/user-attachments/assets/0eff3b5a-c9b8-490a-9621-2c844484ce14" />
+<img width="1800" height="795" alt="스크린샷 2026-01-09 오후 1 25 42" src="https://github.com/user-attachments/assets/ac317716-d9be-4ae8-9518-207ecfdfc087" />
+
+
 ## 2-2. 웹서버 선택 근거
 
 ```
