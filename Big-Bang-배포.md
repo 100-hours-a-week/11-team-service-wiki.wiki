@@ -286,8 +286,11 @@ KT 클라우드
 
 따라서 간단한 백엔드(Spring) + 데이터베이스(Mysql) 구조에서 **회원가입 API 부하테스트**를 진행하여 각 인스턴스의 한계 지점을 직접 측정하고 모니터링했습니다.
 <img width="1800" height="795" alt="2026-01-09_11 45 41" src="https://github.com/user-attachments/assets/328a56f8-3b4a-473e-9846-c60e3588cb03" />
+<img width="1800" height="935" alt="스크린샷 2026-01-09 오후 2 11 27" src="https://github.com/user-attachments/assets/3f06ec80-8c8e-4a83-9c15-a2c445e31f60" />
 <img width="1800" height="795" alt="스크린샷 2026-01-09 오전 11 21 21" src="https://github.com/user-attachments/assets/0eff3b5a-c9b8-490a-9621-2c844484ce14" />
+<img width="1800" height="935" alt="스크린샷 2026-01-09 오후 2 11 34" src="https://github.com/user-attachments/assets/5d6cb930-cb72-499c-8953-d13fe457f667" />
 <img width="1800" height="795" alt="스크린샷 2026-01-09 오후 1 25 42" src="https://github.com/user-attachments/assets/ac317716-d9be-4ae8-9518-207ecfdfc087" />
+<img width="1800" height="935" alt="스크린샷 2026-01-09 오후 2 11 39" src="https://github.com/user-attachments/assets/a8186b38-3624-42d7-b5e9-9cac3227720e" />
 
 
 ## 2-2. 웹서버 선택 근거
