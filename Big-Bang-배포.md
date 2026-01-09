@@ -361,10 +361,10 @@ Caddy
 |<img width="576" alt="caddy_static_max_mem" src="https://github.com/user-attachments/assets/e6d80024-4cbb-4694-ac4c-35bd8e4a1e66" />|<img width="576" alt="caddy_static_max_mem" src="https://github.com/user-attachments/assets/b5205edc-48aa-4fee-8189-96c3bac9c19a" />|
 |https://community.traefik.io/t/traefik-performance-lags-behind-nginx-and-caddy/28919/4|https://www.net7.be/blog/article/caddy_vs_nginx_vs_apache.html|
 
-Nginx는 Apache, Traefik, Haproxy와 비교했을 때 가장 낮은 응답 지연 시간 값을 보였으며 처리량에서는 가장 우수한 값을 내는 것을 보여주는 자료이다. 
+좌측의 첫 번째 자료는 Nginx는 Apache, Traefik, Haproxy와 비교했을 때 가장 낮은 응답 지연 시간 값을 보였으며 처리량에서는 가장 우수한 값을 내는 것을 보여주는 자료이다. 
 두 번째 자료에서는 Apache, Caddy와 비교하였을 때 가장 적은 메모리 사용량을 보이는 것을 확인할 수 있었다. 
 
-위 자료를 참고하여 언급한 요구사항에 가장 부합하는 웹서버는 Nginx라고 판단해 채택해 사용하기로 결정하였다. 
+위 자료를 참고하여 언급한 요구사항에 가장 부합하는 웹서버는 Nginx라고 판단해 이를 채택해 사용하기로 결정하였다. 
 
 ## **2-3. 배포 프로세스 설계**
 
