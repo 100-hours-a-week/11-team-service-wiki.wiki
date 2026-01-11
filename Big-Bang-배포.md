@@ -562,49 +562,78 @@ echo "=== 빌드 완료 ==="
 
 ### 3. 실행 (수동 배포)
 
-- [ ]  실행 및 실행 확인
-    - 프론트엔드
-        
-        ```bash
-        # 프론트엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/frontend
-        
-        # 실행
-        $ nohup npx serve build -l 3000 > frontend.log 2>&1 &
-        
-        # 실행 확인
-        $ ps aux | grep serve
-        
-        ```
-        
-    - 백엔드
-        
-        ```bash
-        # 백엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/backend
-        
-        # 실행
-        $ nohup java -jar build/libs/${프로젝트 명}.jar > backend.log 2>&1 &
-        
-        # 실행 확인
-        $ ps aux | grep java
-        
-        ```
-        
-    - fastAPI
-        
-        ```bash
-        # 프론트엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/fastAPI
-        
-        # 실행
-        $ nohup .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 > fastapi.log 2>&1 &
-        
-        # 실행 확인
-        $ ps aux | grep uvicorn
-        
-        ```
-        
+<details>
+<summary>스크립트 보기</summary>
+
+
+```bash
+#!/bin/bash
+
+# 변수 설정 (프로젝트명 수정 필요)
+BACKEND_JAR="your-project-name.jar"
+
+start() {
+    echo "=== 프론트엔드 실행 ==="
+    cd /home/ubuntu/frontend
+    nohup npx serve build -l 3000 > frontend.log 2>&1 &
+    sleep 2
+    ps aux | grep serve | grep -v grep
+
+    echo "=== 백엔드 실행 ==="
+    cd /home/ubuntu/backend
+    nohup java -jar build/libs/${BACKEND_JAR} > backend.log 2>&1 &
+    sleep 2
+    ps aux | grep java | grep -v grep
+
+    echo "=== FastAPI 실행 ==="
+    cd /home/ubuntu/fastAPI
+    nohup .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 > fastapi.log 2>&1 &
+    sleep 2
+    ps aux | grep uvicorn | grep -v grep
+
+    echo "=== 실행 완료 ==="
+}
+
+stop() {
+    echo "=== 프론트엔드 종료 ==="
+    pkill -f "serve build"
+
+    echo "=== 백엔드 종료 ==="
+    pkill -f "java -jar"
+
+    echo "=== FastAPI 종료 ==="
+    pkill -f "uvicorn"
+
+    echo "=== 종료 완료 ==="
+}
+
+restart() {
+    stop
+    sleep 3
+    start
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        restart
+        ;;
+    *)
+        echo "사용법: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+```
+
+
+</details>
+
+- [ ] 실행
 
 ### 4. 서버 응답 확인
 
