@@ -507,10 +507,16 @@ Caddy
 - 서비스 운영에 부담되지 않는 수준이라 판단
 
 빌드 진행
-<img width="1690" height="608" alt="image" src="https://github.com/user-attachments/assets/efbcdcd9-5e99-4c6f-af44-ece3243744be" />
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/efbcdcd9-5e99-4c6f-af44-ece3243744be" />
+
+<br>
 
 빌드 완료
-<img width="1690" height="608" alt="image" src="https://github.com/user-attachments/assets/2ca17a29-87ab-4279-a501-35b239bf039e" />
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/2ca17a29-87ab-4279-a501-35b239bf039e" />
+
+<br>
 
 - [ ]  프로젝트 폴더로 이동 및 빌드
     - 프론트엔드
