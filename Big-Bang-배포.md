@@ -533,67 +533,44 @@ Caddy
 
 실제로 빌드 시간이 1~2분 정도 더 소요되더라도, 이는 배포 주기를 고려했을 때 충분히 감수할 수 있는 수준입니다. 서비스 안정성을 우선시하는 것이 더 중요하다고 판단했습니다.
 
+**빌드 자동화 스크립트**
+
+<details>
+<summary>스크립트 보기</summary>
+
+```bash
+#!/bin/bash
+
+# 프론트엔드 빌드
+echo "=== 프론트엔드 빌드 시작 ==="
+cd /home/ubuntu/frontend
+git pull
+npm install
+npm run build
+
+# 백엔드 빌드
+echo "=== 백엔드 빌드 시작 ==="
+cd /home/ubuntu/backend
+git pull
+./gradlew build
+
+# FastAPI 설정
+echo "=== FastAPI 설정 시작 ==="
+cd /home/ubuntu/fastAPI
+git pull
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pip install fastapi uvicorn
+
+echo "=== 빌드 완료 ==="
+```
+
+</details>
 
 - [ ]  프로젝트 폴더로 이동 및 빌드
-    - 프론트엔드
-        
-        ```bash
-        # 프론트엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/frontend
-        
-        # git 최신화
-        $ git pull
-        
-        # 디펜던시 설치
-        $ npm install
-        
-        # 빌드
-        $ npm run build
-        
-        ```
-        
-    - 백엔드
-        
-        ```bash
-        # 백엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/backend
-        
-        # git 최신화
-        $ git pull
-        
-        # 빌드
-        $ ./gradlew build
-        
-        ```
-        
-    - fastAPI
-        
-        ```bash
-        # 프론트엔드 프로젝트 디렉토리로 이동
-        $ cd /home/ubuntu/fastAPI
-        
-        # git 최신화
-        $ git pull
-        
-        # 가상 환경 생성
-        $ python3 -m venv .venv
-        
-        # 가상환경 실행
-        $ source .venv/bin/activate
-        
-        # 디펜던시 설치
-        $ python -m pip install --upgrade pip
-        $ pip install -r requirements.txt
-        
-        # 서버 설치
-        $ pip install fastapi uvicorn
-        
-        ```
-        
 - [ ]  각 프로젝트별 빌드 성공 여부를 확인합니다.
-    - [ ]  빌드 과정에서 에러가 0개인가?
-    - [ ]  빌드 과정에서 경고는 10개 이하인가?
-    - [ ]  빌드 파일이 생성이 되었는가?
 
 ### 3. 실행 (수동 배포)
 
