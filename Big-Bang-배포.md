@@ -408,9 +408,9 @@ FASTAPI_REPO="https://github.com/your-org/fastapi.git"
 DB_SCHEMA="your_schema_name"
 DB_PASSWORD="Qwerty123456!"
 
-# JDK, Node, Python 버전 (필요시 수정)
-JDK_VERSION="17"
-NODE_VERSION="20"
+# JDK, Node, Python 버전
+JDK_VERSION="21"
+NODE_VERSION="22"
 PYTHON_VERSION="3.11"
 
 echo "=== 패키지 업데이트 ==="
