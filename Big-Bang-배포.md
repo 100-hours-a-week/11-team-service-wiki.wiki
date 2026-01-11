@@ -394,103 +394,91 @@ Caddy
 
 ### **1. 첫 배포 시 환경 세팅**
 
+<details>
+<summary>스크립트 보기</summary>
+
+
+```bash
+#!/bin/bash
+
+# 변수 설정 (수정 필요)
+FRONTEND_REPO="https://github.com/your-org/frontend.git"
+BACKEND_REPO="https://github.com/your-org/backend.git"
+FASTAPI_REPO="https://github.com/your-org/fastapi.git"
+DB_SCHEMA="your_schema_name"
+DB_PASSWORD="Qwerty123456!"
+
+# JDK, Node, Python 버전 (필요시 수정)
+JDK_VERSION="17"
+NODE_VERSION="20"
+PYTHON_VERSION="3.11"
+
+echo "=== 패키지 업데이트 ==="
+sudo apt update
+sudo apt upgrade -y
+
+echo "=== Git 설치 ==="
+sudo apt install git -y
+
+echo "=== 프로젝트 클론 ==="
+cd /home/ubuntu
+git clone ${FRONTEND_REPO} frontend
+git clone ${BACKEND_REPO} backend
+git clone ${FASTAPI_REPO} fastAPI
+
+echo "=== Nginx 설치 ==="
+sudo apt install nginx -y
+
+echo "=== Java 설치 ==="
+sudo apt install openjdk-${JDK_VERSION}-jdk -y
+
+echo "=== Node.js 설치 ==="
+curl -fsSL https://deb.nodesource.com/setup_${NODE_VERSION}.x | sudo -E bash -
+sudo apt install nodejs -y
+
+echo "=== Python 설치 ==="
+sudo apt install python${PYTHON_VERSION} python3-pip python3-venv -y
+
+echo "=== MySQL 설치 및 실행 ==="
+sudo apt install mysql-server -y
+sudo systemctl enable mysql
+sudo systemctl start mysql
+
+echo "=== MySQL 초기 세팅 ==="
+sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '${DB_PASSWORD}';"
+sudo mysql -e "FLUSH PRIVILEGES;"
+sudo mysql -u root -p${DB_PASSWORD} -e "CREATE DATABASE ${DB_SCHEMA};"
+
+echo "=== 환경 변수 파일 작성 ==="
+cd /home/ubuntu
+cat << EOF > .env
+export DB_HOST=localhost
+export DB_PORT=3306
+export DB_NAME=${DB_SCHEMA}
+export DB_PASSWORD=${DB_PASSWORD}
+EOF
+
+echo "=== 환경 변수 적용 ==="
+set -a
+source .env
+set +a
+
+echo "=== 환경 세팅 완료 ==="
+```
+
+
+</details>
+
 - [ ]  apt 패키지 업데이트
-    
-    ```bash
-    $ sudo apt update
-    $ sudo apt upgrade
-    
-    ```
-    
 - [ ]  git 설치
-    
-    ```bash
-    $ sudo apt install git
-    
-    ```
-    
 - [ ]  git clone
-    
-    <aside>
-    💡  git clone시 remote origin 주소는 자동으로 추가됨.
-    
-    </aside>
-    
-    ```bash
-    # /home/ubuntu
-    $ git clone ${프론트엔드 git repository} frontend
-    $ git clone ${백엔드 git repository} backend
-    $ git clone ${fastAPI git repository} fastAPI
-    
-    ```
-    
 - [ ]  Nginx 설치 및 conf 파일 작성
-    
-    **(추후 작성 필요)**
-    
 - [ ]  자바 설치
-    
-    **(jdk 버전 아직 미정입니다.)**
-    
 - [ ]  node 설치
-    
-    **(node 버전 아직 미정입니다.)**
-    
 - [ ]  파이썬 설치
-    
-    **(python 버전 아직 미정입니다.)**
-    
 - [ ]  데이터베이스 설치 및 실행
-    
-    **(데이터베이스는 아직 미정입니다.)**
-    
-    ```bash
-    # MySQL 서버를 최신 버전으로 설치합니다.
-    $ sudo apt install mysql-server -y
-    
-    # 시스템이 재시작 됐을 때 자동으로 mysql이 실행되도록 합니다.
-    $ sudo systemctl enable mysql
-    
-    # MySQL이 실행되도록 합니다.
-    $ sudo systemctl start mysql
-    
-    # MySQL CLI에 root계정으로 접속합니다.
-    $ sudo mysql -u root
-    
-    ```
-    
 - [ ]  데이터베이스 초기 세팅
-    
-    **(데이터베이스는 아직 미정입니다.)**
-    
-    ```sql
-    # MySQL 초기 암호를 설정합니다.
-    alter user 'root'@'localhost' identified with mysql_native_password by 'Qwerty123456!';
-    FLUSH PRIVILEGES;
-    
-    # DB(스키마)를 생성합니다.
-    CREATE DATABASE 스키마이름
-    
-    ```
-    
 - [ ]  환경 변수 파일 작성 및 등록
-    
-    ```bash
-    # /home/ubuntu/.env
-    
-    $ cd /home/ubuntu
-    $ cat << 'EOF' > .env
-    export DB_HOST=localhost
-    export DB_PORT=5432
-    EOF
-    
-    # 환경변수 적용
-    # 서버 세션 재접속시 환경변수를 다시 적용해야 함.
-    $ set -a
-    $ source .env
-    $ set +a
-    
-    ```
     
 
 ### 2. 빌드 (수동 통합)
