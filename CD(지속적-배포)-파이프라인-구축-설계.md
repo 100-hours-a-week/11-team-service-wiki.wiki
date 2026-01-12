@@ -258,40 +258,38 @@ EC2 접속 정보(호스트, 사용자명, SSH 키), Discord 웹훅 URL 등 민�
 name: Deploy Backend Develop
 
 on:
-  push:
-    branches:
-      - develop
+  workflow_run:
+    workflows: ["Backend CI"]
+    types: [completed]
+    branches: [develop]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-      
-      - name: Set up JDK 21
-        uses: actions/setup-java@v5
+      - name: Get short SHA
+        id: meta
+        run: echo "short_sha=${GITHUB_SHA::8}" >> $GITHUB_OUTPUT
+
+      - name: Download artifact from CI
+        uses: actions/download-artifact@v4
         with:
-          distribution: 'temurin'
-          java-version: '21'
-          cache: 'gradle'
-      
-      - name: Build with Gradle
-        working-directory: ./backend
-        run: |
-          chmod +x gradlew
-          ./gradlew build -x test
+          name: verified-be-jar_${{ steps.meta.outputs.short_sha }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: ./artifact
       
       - name: Get timestamp
         id: timestamp
         run: echo "timestamp=$(date +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
       
       - name: Rename jar file
-        working-directory: ./backend/build/libs
+        working-directory: ./artifact
         run: |
           JAR_FILE=$(ls *.jar | head -n 1)
-          mv $JAR_FILE app-${{ steps.timestamp.outputs.timestamp }}.jar
+          mv "$JAR_FILE" app-${{ steps.timestamp.outputs.timestamp }}.jar
       
       - name: Deploy to Dev Server
         uses: appleboy/scp-action@master
@@ -299,9 +297,9 @@ jobs:
           host: ${{ secrets.DEV_HOST }}
           username: ${{ secrets.DEV_USER }}
           key: ${{ secrets.DEV_SSH_KEY }}
-          source: "backend/build/libs/app-${{ steps.timestamp.outputs.timestamp }}.jar"
+          source: "artifact/app-${{ steps.timestamp.outputs.timestamp }}.jar"
           target: "/home/ubuntu/backend"
-          strip_components: 3
+          strip_components: 1
       
       - name: Execute deployment script
         uses: appleboy/ssh-action@master
@@ -311,6 +309,10 @@ jobs:
           key: ${{ secrets.DEV_SSH_KEY }}
           script: |
             cd /home/ubuntu/backend
+            
+            # 이전 버전 백업 (롤백용)
+            PREVIOUS_JAR=$(ls -t app-*.jar 2>/dev/null | head -n 1)
+            echo "PREVIOUS_JAR=$PREVIOUS_JAR" > .deploy_info
             
             # 기존 프로세스 종료
             if pgrep -f "app-.*\.jar" > /dev/null; then
@@ -322,18 +324,77 @@ jobs:
             # 새 버전 실행
             nohup java -jar app-${{ steps.timestamp.outputs.timestamp }}.jar > backend.log 2>&1 &
             echo "새 버전 실행: app-${{ steps.timestamp.outputs.timestamp }}.jar"
-            
-            # 기동 대기
-            echo "애플리케이션 기동 대기 중..."
+      
+      - name: Health Check
+        uses: appleboy/ssh-action@master
+        id: health_check
+        continue-on-error: true
+        with:
+          host: ${{ secrets.DEV_HOST }}
+          username: ${{ secrets.DEV_USER }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          script: |
+            echo "Health Check 시작 (30초 대기)..."
             sleep 30
             
-            # 프로세스 확인
-            if pgrep -f "app-${{ steps.timestamp.outputs.timestamp }}.jar" > /dev/null; then
-              echo "배포 성공"
+            # 3회 재시도 (10초 간격)
+            for i in 1 2 3; do
+              echo "Health Check 시도 $i/3"
+              if curl -sf http://localhost:8080/api/health > /dev/null; then
+                echo "Health Check 성공"
+                exit 0
+              fi
+              sleep 10
+            done
+            
+            echo "Health Check 실패"
+            exit 1
+      
+      - name: Rollback on failure
+        if: steps.health_check.outcome == 'failure'
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.DEV_HOST }}
+          username: ${{ secrets.DEV_USER }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/backend
+            
+            # 현재 프로세스 종료
+            pkill -f "app-.*\.jar" || true
+            sleep 3
+            
+            # 이전 버전으로 롤백
+            source .deploy_info
+            if [ -n "$PREVIOUS_JAR" ] && [ -f "$PREVIOUS_JAR" ]; then
+              nohup java -jar "$PREVIOUS_JAR" > backend.log 2>&1 &
+              echo "롤백 완료: $PREVIOUS_JAR"
             else
-              echo "배포 실패: 프로세스가 실행되지 않음"
+              echo "롤백 실패: 이전 버전 없음"
               exit 1
             fi
+      
+      - name: Notify Discord - Success
+        if: steps.health_check.outcome == 'success'
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: success
+          title: "개발 서버 배포 성공"
+          description: "app-${{ steps.timestamp.outputs.timestamp }}.jar"
+      
+      - name: Notify Discord - Failure
+        if: steps.health_check.outcome == 'failure'
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: failure
+          title: "개발 서버 배포 실패"
+          description: "app-${{ steps.timestamp.outputs.timestamp }}.jar 배포 실패"
+      
+      - name: Fail workflow if health check failed
+        if: steps.health_check.outcome == 'failure'
+        run: exit 1
 ```
 
 ### 8-3. 환경변수 관리
