@@ -84,7 +84,6 @@ Azure DevOps
 - https://www.atlassian.com/ko/continuous-delivery/continuous-integration/tools
 
 ## 2. 파이프라인 설계
-
 ### 2-1. 파이프라인 구성 배경 - 단계별 필요성 및 목적
 
 - **빌드(테스트 제외)**
@@ -95,47 +94,99 @@ Azure DevOps
     - 기존 코드와의 병합 후 코드의 정상 동작 확인 및 수정
 - **정적 분석**
     - 유지보수성 증대를 위한 코드 품질 검사 및 향상
-       - 버그가 발생 가능 코드 발견
-       - 코드 컨벤션 위반 여부 확인
-       - 오타 검토
-       - 미사용 코드 발견
-       - 잠재적 보안 취약점 발견
+        - 버그가 발생 가능 코드 발견
+        - 코드 컨벤션 위반 여부 확인
+        - 오타 검토
+        - 미사용 코드 발견
+        - 잠재적 보안 취약점 발견
 - **산출물 저장**
     - 버전 다운그레이드 시 빠른 롤백 목적
     - 빌드 환경 소실 대비 (의존성 폐기 등)
-
-     **팀 내 논의:**
-      현실적으로 우리 팀 상황에서 필수적이지는 않다고 판단했다.
+    
+    **팀 내 논의:**
+    현실적으로 우리 팀 상황에서 필수적이지는 않다고 판단했다.
+    
 
 ### 2-2. 파이프라인 구성 및 명세
+
+### 1. 브랜치 구성
+
+- feature
+- develop
+- release
+- main
+
+### 2. 브랜치별 구성 단계
+
+### a. Feature 브랜치
+
+feature 브랜치로의 커밋은 기능 완성 단위가 아닌 중간 작업물 저장용인 경우가 대다수일 것으로 가정하였을 때, 커밋 시 마다 ci 실행이 트리거되는 것은 비효율적이라고 생각했습니다. 작업 종료 후 develop 브랜치에서의 머지를 위한 pr를 생성한 경우에만 ci 동작으로 코드 통합을 검증하는 것으로 충분할 것이라 판단해 커밋 시 ci가 동작하지 않도록 설계했습니다. 
+
+### b. Develop 브랜치
+
+|빌드|단위테스트|통합테스트|정적분석|산출물저장|
+|--|--|--|--|--|
+
+develop 브랜치는 QA 작업 이전에 다수의 개발자들의 개개인의 완료된 작업물이 통합되는 브랜치로 코드 통합과 수정 작업이 이루어지는 공간입니다. 
+
+작업한 결과물이 통합되기 이전에 각각이 잘 동작하는 결과물임을 확인하기 위해 테스트 단계에서 단위 테스트를 수행하고, 그렇게 검증된 코드가 합쳐졌을 때 흐름이 원활히 이어져 동작하는가, 플로우 진행 가능 여부를 확인하는 것을 목적으로 통합 테스트를 진행합니다. 
+
+또한 타인의 코드와 합치기 이전에 팀의 컨벤션을 지켰는가를 점검하는 정적분석을 진행해 이에 대한 검토와 수정을 진행한 뒤 머지를 진행합니다. 
+
+즉 pr 생성 시, 빌드, 단위 테스트, 통합테스트, 정적 분석, 산출물 저장 단계가 동작하여 이를 기반으로 코드리뷰와 수정 작업이 진행되도록 하고, 이를 develop 브랜치로 머지하기 전에 수행함으로써, develop 브랜치에는 빌드와 단위 테스트가 정상 작동하고 코드 품질 및 개선이 1차적으로 진행된 작업물만 머지되도록 합니다. 
+
+단위 테스트, 통합 테스트, 정적 분석을 통과한 빌드 산출물은 검증된 개발 중간 산출물 저장을 목적으로 GitHub Actions Artifacts에 90일 간 저장합니다. 
+
+※ develop 브랜치에로의 머지 단계에서 플로우 진행 가능 여부 확인 정도의 통합테스트만 진행하는 이유는 e2e 테스트, 부하 테스트 등을 위해 테스트 환경을 구축하는 것도 리소스이며, 이들을 매 pr 마다 진행한다면 개발 진척의 속도가 늦어질 우려가 있고 플로우 진행 가능 여부만 판단하는 것으로 충분할 것이라고 판단했기 때문입니다.
+
+### c. Release 브랜치
+
+|빌드|통합테스트|정적분석|산출물저장|
+|--|--|--|--|
+
+release 브랜치는 QA 작업 대상이 될 작업물들이 통합되고 QA에 따른 수정 작업이 일어나는 브랜치로 ci 구성 단계들을 모두 통과한 작업물만 머지되도록 하고 이들을 바탕으로 사용자 관점에서의 테스트를 진행하게 됩니다.  
+
+QA 단계에서는 통합된 작업물들을 사용자 관점에서 점검해 오류를 수정하는 작업을 진행하므로 테스트 단계에서 통합 테스트를 진행하며 부하 테스트, e2e 테스트가 포함됩니다. 
+
+또한 정적 분석을 진행해 컨벤션에 어긋나는 코드가 있지는 않은지 한 번 더 점검을 한 뒤 QA를 진행하게 됩니다. 
+
+즉 pr 생성 시 빌드, 통합 테스트, 정적분석, 산출물 저장 단계를 동작하게 하여 release 브랜치에는 이들을 모두 통과한 작업물들만 머지되어 QA가 진행되도록 합니다. 
+
+통합 테스트, 정적 분석을 모두 통과한 산출물은 QA에 쓰일 목적으로 GitHub Actions Artifacts에 30일 간 보관합니다. 
+
+### d. Main 브랜치
+
+|빌드|산출물저장|
+|--|--|
+
+release 브랜치에서 배포 대상이 될 코드를 main 브랜치로 pr을 올려 배포를 진행하게 됩니다. 이전 단계들을 통해 동작, 검증 단계는 이미 모두 수행, 통과된 상태이어야 하며 테스트 단계와 정적 분석 단계는 수행하지 않습니다. 
+
+단계 구성은 빌드와 산출물 저장으로 두 단계로, 배포할 버전을 빌드하고 이를 S3에 아카이빙해 두어 배포 시 이를 활용합니다. 
+
+### 3. 구성 단계 명세
 
 - 빌드(Build)
     
     (표1) 빌드 단계 명세
-
+    
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** | main, release, develop 브랜치로의 PR 생성 시 수행 |
+    | **수행 조건** | develop, release, main 브랜치로의 PR 생성 시 수행 |
     | **입력 (Input)** | **PR 또는 커밋된 소스 코드**<br>- 프론트엔드: `app/frontend/**`<br>- 백엔드: `app/backend/**`<br><br>**의존성 정의 파일**<br>- 프론트엔드: `package.json`, `package-lock.json`<br>- 백엔드: `build.gradle`, `settings.gradle`<br><br>**실행 환경**<br>- 프론트엔드: Node.js (LTS)<br>- 백엔드: Java (JDK 17+) |
     | **처리 (Process)** | **프론트엔드 빌드**<br>- npm 명령어로 Vite 실행<br>- `npm run build`<br><br>**백엔드 빌드 (테스트 제외)**<br>- Gradle 명령어로 빌드<br>- `./gradlew build -x test` |
     | **출력 (Output)** | - 프론트엔드 산출물: `dist/**`<br>- 백엔드 산출물: `build/libs/*.jar`<br>- 공통: GitHub Actions Workflow 로그 |
     | **실패 조건** | - 빌드 실패<br>- 결과물 미생성<br>- 빌드 시간 5분 초과 |
-
 - 테스트(Test)
     
     (표2) 테스트 단계 명세
     
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** | feature 브랜치에 커밋 시 단위 테스트 수행<br>main, release, develop 브랜치로의 PR 생성 시 통합 테스트 수행 |
+    | **수행 조건** | develop 브랜치로의 PR 생성 시 단위 테스트, 통합 테스트 수행<br>release 브랜치로의 PR 생성 시 통합 테스트 수행 |
     | **입력 (Input)** | **애플리케이션 코드**<br>- 프론트엔드: `app/frontend/src/**`<br>- 백엔드: `app/backend/src/main/**`<br><br>**테스트 코드**<br>- 백엔드 단위 테스트: `app/backend/src/test/**`<br>- 백엔드 통합 테스트: `app/backend/src/integrationTest/**`<br><br>**테스트 설정 및 커버리지 임계값 (`COVERAGE_MIN`)**<br>- 커버리지 정책은 표3(커버리지 정책 단계별 적용) 참고 |
     | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- Gradle 명령어 사용, JUnit 기반 테스트 수행<br>- Gradle `test`, `integrationTest` 태스크 사용<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0` |
-    | **출력 (Output)** | **프론트엔드**<br>- 테스트 결과 및 커버리지 리포트: `app/frontend/coverage/**`<br><br>**백엔드**<br>- 테스트 결과 리포트 (JUnit XML)<br>&nbsp;&nbsp;- `app/backend/build/test-results/**`<br>&nbsp;&nbsp;- `app/backend/build/reports/tests/**` (HTML)<br><br>- 커버리지 리포트 (JaCoCo HTML)<br>&nbsp;&nbsp;- `app/backend/build/reports/jacoco/test/html/**`<br><br>**공통**<br>- 실패 시 테스트 실패 로그 및 스택트레이스 |
+    | **출력 (Output)** | **프론트엔드**<br>- 테스트 결과 및 커버리지 리포트: `app/frontend/coverage/**`<br><br>**백엔드**<br>- 테스트 결과 리포트 (JUnit XML)<br>  - `app/backend/build/test-results/**`<br>  - `app/backend/build/reports/tests/**` (HTML)<br><br>- 커버리지 리포트 (JaCoCo HTML)<br>  - `app/backend/build/reports/jacoco/test/html/**`<br><br>**공통**<br>- 실패 시 테스트 실패 로그 및 스택트레이스 |
     | **실패 조건** | - 테스트 실패<br>- 커버리지 검증 실패 (임계값 적용 시) |
-
-
-
-
     
     (표3) 커버리지 정책 단계별 적용
     
@@ -144,7 +195,6 @@ Azure DevOps
     | MVP(1차 출시) | 0.0 | 커버리지 측정 및 가시화 | 미적용 |
     | 안정화 단계 | 0.5 | 기본 품질 확보 | 미달 시 머지 불가 |
     | 고도화 단계 | 0.8 | 품질 게이트 강화 | 미달 시 머지 불가 |
-
 - 정적 분석(Static Analysis)
     - 도구 선택 근거:
         
@@ -168,29 +218,27 @@ Azure DevOps
         | 프로젝트 규모 적합성 | 중·대규모 프로젝트에 적합 | 소·중규모 프로젝트에 적합 |
         | 본 과제 적합성 | 상대적으로 낮음 | 상대적으로 높음 |
         - 비교 분석 결과 PMD/CheckStyle보다는 Sonar 계열 서비스를, Sonar 계열 서비스 중에서도 Sonar Cloud가 본 프로젝트에 가장 적합하다는 판단을 하여 이를 사용하기로 결정
-
+    
     (표6) 정적 분석 단계 명세
     
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** | main, release, develop 브랜치로의 PR 생성 시 |
+    | **수행 조건** | develop, release 브랜치로의 PR 생성 시 |
     | **입력 (Input)** | 소스 코드<br>정적 분석 규칙 설정 파일<br>- 프론트엔드: `.eslintrc`, `.prettierrc`<br>- 백엔드: `sonar-project.properties` |
     | **처리 (Process)** | - 프론트엔드: ESLint, Prettier 실행<br>- 백엔드: SonarCloud 분석 |
     | **출력 (Output)** | - 프론트엔드: 린트/포맷 검사 결과<br>- 백엔드: SonarCloud 분석 리포트 (URL)<br>※ 코드 스멜, 버그, 취약점, 커버리지 포함 |
     | **실패 조건** | - 분석 도중 실행 오류 발생 시 실패<br>- Warning 발생은 허용하며 머지 차단 조건은 아님 |
-
 - 산출물 저장
     
     (표7) 산출물 저장 단계 명세
     
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** |  - main, release, develop 브랜치로의 PR 생성 후<br> - 빌드, 테스트, 정적 분석을 모두 통과한 경우 |
+    | **수행 조건** | - develop, release, main 브랜치로의 PR 생성 후<br> - 빌드, 테스트, 정적 분석을 모두 통과한 경우 |
     | **입력 (Input)** | Build, Test, Static Analysis 단계를 모두 통과한 산출물 |
     | **처리 (Process)** | - GitHub Actions Artifact 업로드<br>- 저장 위치 및 보관 기간은 표8 참고 |
     | **출력 (Output)** | GitHub Actions → Workflow Run → Artifacts에 저장된 산출물 |
     | **저장 대상** | - 프론트엔드: `dist/**` (zip)<br>- 백엔드: `build/libs/*.jar` |
-
     
     (표8) 산출물 보관 정책
     
@@ -199,10 +247,11 @@ Azure DevOps
     | main | 정식 릴리즈, 장기 아카이빙 | S3 | 장기 보관 |
     | release | QA 및 롤백 대응 | GitHub Actions Artifacts | 30일<br>※ 프로젝트 특성상 1일 주기 업데이트로 장기 보관 불필요 |
     | develop | 개발 중간 산출물 | GitHub Actions Artifacts | 90일 |
+    
+    ※ main 브랜치 산출물은 정식 릴리즈 자산으로 간주하며, GitHub Actions Artifacts의 보관 정책 한계를 고려해 장기 보관이 가능한 S3에 저장한다.
+    
+    ※ 모든 단계에서 ci 실패 시 레포지토리의 커밋 목록 및 actions 탭에서 경과를 실시간으로 확인이 가능하며 실패 시 메일로 결과를 수신 받아 빠른 대응이 가능하다.
 
-     ※ main 브랜치 산출물은 정식 릴리즈 자산으로 간주하며, GitHub Actions Artifacts의 보관 정책 한계를 고려해 장기 보관이 가능한 S3에 저장한다.
-
-     ※ 모든 단계에서 ci 실패 시 레포지토리의 커밋 목록 및 actions 탭에서 경과를 실시간으로 확인이 가능하며 실패 시 메일로 결과를 수신 받아 빠른 대응이 가능하다.
 ### 2-3. 파이프라인 다이어그램
 
 - 프론트엔드
