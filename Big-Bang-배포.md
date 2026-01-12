@@ -308,12 +308,40 @@ t3.xlarge는 vCPU가 4개로, small과 medium 대비 2배 많은 16GB입니다. 
 - RPS(Requests Per Second)
 
 ### 6. 타 클라우드 서비스 플랫폼 인스턴스 가격 비교
- 실제 운영 비용 측면에서도 합리적인 선택인지 확인하기 위해 타 클라우드 플랫폼과의 가격 비교를 진행했습니다. 앞서 인스턴스 타입 선정 과정에서 t3.medium을 최종 선택했기 때문에, 이와 유사한 스펙(2 vCPU, 4GB 메모리)을 제공하는 다른 플랫폼의 인스턴스를 찾아 비교하는 것이 필요했습니다. 비교 대상으로는 1-3절에서 후보로 검토했던 Azure와 GCP를 선정했습니다. 두 플랫폼 모두 AWS와 함께 글로벌 3대 클라우드 서비스 제공자로, 충분한 안정성과 서비스 품질을 보장한다고 판단했습니다.
+ 실제 운영 비용 측면에서도 합리적인 선택인지 확인하기 위해 타 클라우드 플랫폼과의 가격 비교를 진행했습니다. 앞서 인스턴스 타입 선정 과정에서 t3.medium을 최종 선택했기 때문에, 이와 유사한 스펙(2 vCPU, 4GB 메모리)을 제공하는 다른 플랫폼의 인스턴스를 찾아 비교하는 것이 필요했습니다. 비교 대상으로는 1-3절에서 후보로 검토했던 Azure와 GCP를 선정했습니다. 
 
 각 플랫폼의 공식 요금 페이지를 참고하여 서울 리전 기준으로 온디맨드 인스턴스 가격을 조사했습니다.
 [AWS](https://aws.amazon.com/ko/ec2/pricing/on-demand/), [Azure](https://azure.microsoft.com/ko-kr/pricing/details/virtual-machines/linux/#pricing), [GCP](https://cloud.google.com/compute/vm-instance-pricing?hl=ko#general-purpose-machine-type-family)
 
 (작성 필요)
+
+<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>4GB 메모리 기준 비교</strong></p>
+<div class="overflow-x-auto w-full px-2 mb-6">
+서비스 제공자 | 인스턴스명 | vCPU | RAM | 시간당 (USD) | 월간 (USD)
+-- | -- | -- | -- | -- | --
+AWS | t3.medium | 2 | 4GiB | $0.052 | $37.96
+Azure | B2ls v2 | 2 | 4GiB | $0.0478 | $34.89
+GCP | N2 커스텀 | 2 | 4GiB | $0.10959722 | $78.84
+</div>
+
+GCP 커스텀 인스턴스 가격 책정 계산 방법
+vCPU당 $0.04262475 / 1 hour
+RAM 1GiB당 $0.00571305 / 1 gibibyte hour
+
+월간비용 730시간 기준
+
+총 비용 = [(vCPU 개수 × vCPU 시간당 가격) + (메모리 GB × 메모리 시간당 가격)] × 1.05
+
+
+<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>8GB 메모리 기준 비교</strong></p>
+<div class="overflow-x-auto w-full px-2 mb-6">
+서비스 제공자 | 인스턴스명 | vCPU | RAM | 시간당 (USD) | 월간 (USD)
+-- | -- | -- | -- | -- | --
+AWS | t3.large | 2 | 8GiB | $0.104 | $75.92
+Azure | B2s v2 | 2 | 8GiB | $0.0957 | $69.86
+GCP | N2 | 2 | 8GiB | $0.124718 | $91.04
+
+</div>
 
 ## 2-2. 웹서버 선택 근거
 
