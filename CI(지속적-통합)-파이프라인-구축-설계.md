@@ -172,9 +172,9 @@ release 브랜치에서 배포 대상이 될 코드를 main 브랜치로 pr을 �
     | 구분 | 내용 |
     | --- | --- |
     | **수행 조건** | develop, release, main 브랜치로의 PR 생성 시 수행 |
-    | **입력 (Input)** | **PR 또는 커밋된 소스 코드**<br>- 프론트엔드: `app/frontend/**`<br>- 백엔드: `app/backend/**`<br><br>**의존성 정의 파일**<br>- 프론트엔드: `package.json`, `package-lock.json`<br>- 백엔드: `build.gradle`, `settings.gradle`<br><br>**실행 환경**<br>- 프론트엔드: Node.js (LTS)<br>- 백엔드: Java (JDK 17+) |
-    | **처리 (Process)** | **프론트엔드 빌드**<br>- npm 명령어로 Vite 실행<br>- `npm run build`<br><br>**백엔드 빌드 (테스트 제외)**<br>- Gradle 명령어로 빌드<br>- `./gradlew build -x test` |
-    | **출력 (Output)** | - 프론트엔드 산출물: `dist/**`<br>- 백엔드 산출물: `build/libs/*.jar`<br>- 공통: GitHub Actions Workflow 로그 |
+    | **입력 (Input)** | **PR 또는 커밋된 소스 코드**<br>- 프론트엔드: `app/frontend/**`<br>- 백엔드: `app/backend/**`<br>- 인공진으: `app/fastapi/**`<br><br>**의존성 정의 파일**<br>- 프론트엔드: `package.json`, `package-lock.json`<br>- 백엔드: `build.gradle`, `settings.gradle`<br>- 인공지능: `requirements.txt` <br><br>**실행 환경**<br>- 프론트엔드: Node.js (LTS)<br>- 백엔드: Java (JDK 17+)<br>- 인공지능: Python 3.11 |
+    | **처리 (Process)** | **프론트엔드 빌드**<br>- npm 명령어로 Vite 실행<br>- `npm run build`<br><br>**백엔드 빌드 (테스트 제외)**<br>- Gradle 명령어로 빌드<br>- `./gradlew build -x test`<br><br>인공지능 **빌드 (테스트 제외)**<br>- pip 기반 의존성 설치<br>- FastAPI 애플리케이션 import 가능 여부 확인 |
+    | **출력 (Output)** | - 프론트엔드 산출물: `dist/**`<br>- 백엔드 산출물: `build/libs/*.jar`<br>- 인공지능 산출물: 소스코드 스냅샷 <br>- 공통: GitHub Actions Workflow 로그 |
     | **실패 조건** | - 빌드 실패<br>- 결과물 미생성<br>- 빌드 시간 5분 초과 |
 - 테스트(Test)
     
@@ -182,9 +182,9 @@ release 브랜치에서 배포 대상이 될 코드를 main 브랜치로 pr을 �
     
     | 구분 | 내용 |
     | --- | --- |
-    | **수행 조건** | develop 브랜치로의 PR 생성 시 단위 테스트, 통합 테스트 수행<br>release 브랜치로의 PR 생성 시 통합 테스트 수행 |
+    | **수행 조건** | develop 브랜치로의 PR 생성 시 단위 테스트, 통합 테스트 수행<br>release 브랜치로의 PR 생성 시 통합 테스트 수행<br><br>- 인공지능:<br>- develop 브랜치 PR 시 smoke 테스트 수행<br>- release 브랜치 PR 시 전체 테스트 수행|
     | **입력 (Input)** | **애플리케이션 코드**<br>- 프론트엔드: `app/frontend/src/**`<br>- 백엔드: `app/backend/src/main/**`<br><br>**테스트 코드**<br>- 백엔드 단위 테스트: `app/backend/src/test/**`<br>- 백엔드 통합 테스트: `app/backend/src/integrationTest/**`<br><br>**테스트 설정 및 커버리지 임계값 (`COVERAGE_MIN`)**<br>- 커버리지 정책은 표3(커버리지 정책 단계별 적용) 참고 |
-    | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- Gradle 명령어 사용, JUnit 기반 테스트 수행<br>- Gradle `test`, `integrationTest` 태스크 사용<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0` |
+    | **처리 (Process)** | **프론트엔드**<br>- npm 명령어로 Jest 실행<br>- `npm test`<br><br>**백엔드**<br>- Gradle 명령어 사용, JUnit 기반 테스트 수행<br>- Gradle `test`, `integrationTest` 태스크 사용<br>- 단위 테스트: `./gradlew test`<br>- 통합 테스트: `./gradlew integrationTest`<br>- 커버리지 측정 및 검증:<br>`./gradlew test jacocoTestReport jacocoTestCoverageVerification -PCOVERAGE_MIN=0.0`<br><br>인공지능<br>- pytest 기반 테스트 수행<br>- develop: smoke 마커 테스트 실행<br>- release: 전체 테스트 실행 |
     | **출력 (Output)** | **프론트엔드**<br>- 테스트 결과 및 커버리지 리포트: `app/frontend/coverage/**`<br><br>**백엔드**<br>- 테스트 결과 리포트 (JUnit XML)<br>  - `app/backend/build/test-results/**`<br>  - `app/backend/build/reports/tests/**` (HTML)<br><br>- 커버리지 리포트 (JaCoCo HTML)<br>  - `app/backend/build/reports/jacoco/test/html/**`<br><br>**공통**<br>- 실패 시 테스트 실패 로그 및 스택트레이스 |
     | **실패 조건** | - 테스트 실패<br>- 커버리지 검증 실패 (임계값 적용 시) |
     
@@ -225,7 +225,7 @@ release 브랜치에서 배포 대상이 될 코드를 main 브랜치로 pr을 �
     | --- | --- |
     | **수행 조건** | develop, release 브랜치로의 PR 생성 시 |
     | **입력 (Input)** | 소스 코드<br>정적 분석 규칙 설정 파일<br>- 프론트엔드: `.eslintrc`, `.prettierrc`<br>- 백엔드: `sonar-project.properties` |
-    | **처리 (Process)** | - 프론트엔드: ESLint, Prettier 실행<br>- 백엔드: SonarCloud 분석 |
+    | **처리 (Process)** | - 프론트엔드: ESLint, Prettier 실행<br>- 백엔드: SonarCloud 분석<br>- 인공지능<br>- Ruff: 코드 스타일 및 잠재 오류 검사<br>- Black: 포맷 일관성 검사<br>- MyPy: 타입 검사 |
     | **출력 (Output)** | - 프론트엔드: 린트/포맷 검사 결과<br>- 백엔드: SonarCloud 분석 리포트 (URL)<br>※ 코드 스멜, 버그, 취약점, 커버리지 포함 |
     | **실패 조건** | - 분석 도중 실행 오류 발생 시 실패<br>- Warning 발생은 허용하며 머지 차단 조건은 아님 |
 - 산출물 저장
@@ -238,7 +238,7 @@ release 브랜치에서 배포 대상이 될 코드를 main 브랜치로 pr을 �
     | **입력 (Input)** | Build, Test, Static Analysis 단계를 모두 통과한 산출물 |
     | **처리 (Process)** | - GitHub Actions Artifact 업로드<br>- 저장 위치 및 보관 기간은 표8 참고 |
     | **출력 (Output)** | GitHub Actions → Workflow Run → Artifacts에 저장된 산출물 |
-    | **저장 대상** | - 프론트엔드: `dist/**` (zip)<br>- 백엔드: `build/libs/*.jar` |
+    | **저장 대상** | - 프론트엔드: `dist/**` (zip)<br>- 백엔드: `build/libs/*.jar`<br>-인공지능: 검증 완료된 소스 코드 스냅샷 |
     
     (표8) 산출물 보관 정책
     
@@ -739,6 +739,9 @@ jobs:
           path: ai/**
           retention-days: ${{ github.base_ref == 'develop' && 90 || 30 }}
 
+  # ----------------------------
+  # 5. Archive
+  # ----------------------------
   main_archive:
     name: Archive to S3
     runs-on: ubuntu-latest
