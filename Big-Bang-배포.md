@@ -311,7 +311,7 @@ t3.xlarge는 vCPU가 4개로, small과 medium 대비 2배 많은 16GB입니다. 
  실제 운영 비용 측면에서도 합리적인 선택인지 확인하기 위해 타 클라우드 플랫폼과의 가격 비교를 진행했습니다. 앞서 인스턴스 타입 선정 과정에서 t3.medium을 최종 선택했기 때문에, 이와 유사한 스펙(2 vCPU, 4GB 메모리)을 제공하는 다른 플랫폼의 인스턴스를 찾아 비교하는 것이 필요했습니다. 비교 대상으로는 1-3절에서 후보로 검토했던 Azure와 GCP를 선정했습니다. 두 플랫폼 모두 AWS와 함께 글로벌 3대 클라우드 서비스 제공자로, 충분한 안정성과 서비스 품질을 보장한다고 판단했습니다.
 
 각 플랫폼의 공식 요금 페이지를 참고하여 서울 리전 기준으로 온디맨드 인스턴스 가격을 조사했습니다.
-
+[AWS](https://aws.amazon.com/ko/ec2/pricing/on-demand/), [Azure](https://azure.microsoft.com/ko-kr/pricing/details/virtual-machines/linux/#pricing), [GCP](https://cloud.google.com/compute/vm-instance-pricing?hl=ko#general-purpose-machine-type-family)
 
 (작성 필요)
 
