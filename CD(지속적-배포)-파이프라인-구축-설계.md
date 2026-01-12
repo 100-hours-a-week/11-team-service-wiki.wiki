@@ -255,7 +255,85 @@ EC2 접속 정보(호스트, 사용자명, SSH 키), Discord 웹훅 URL 등 민�
 ### 8-2. GitHub Actions 워크플로우 예시
 
 ```yaml
+name: Deploy Backend Develop
 
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+      
+      - name: Build with Gradle
+        working-directory: ./backend
+        run: |
+          chmod +x gradlew
+          ./gradlew build -x test
+      
+      - name: Get timestamp
+        id: timestamp
+        run: echo "timestamp=$(date +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
+      
+      - name: Rename jar file
+        working-directory: ./backend/build/libs
+        run: |
+          JAR_FILE=$(ls *.jar | head -n 1)
+          mv $JAR_FILE app-${{ steps.timestamp.outputs.timestamp }}.jar
+      
+      - name: Deploy to Dev Server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.DEV_HOST }}
+          username: ${{ secrets.DEV_USER }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          source: "backend/build/libs/app-${{ steps.timestamp.outputs.timestamp }}.jar"
+          target: "/home/ubuntu/backend"
+          strip_components: 3
+      
+      - name: Execute deployment script
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.DEV_HOST }}
+          username: ${{ secrets.DEV_USER }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/backend
+            
+            # 기존 프로세스 종료
+            if pgrep -f "app-.*\.jar" > /dev/null; then
+              pkill -f "app-.*\.jar"
+              echo "기존 프로세스 종료 완료"
+              sleep 3
+            fi
+            
+            # 새 버전 실행
+            nohup java -jar app-${{ steps.timestamp.outputs.timestamp }}.jar > backend.log 2>&1 &
+            echo "새 버전 실행: app-${{ steps.timestamp.outputs.timestamp }}.jar"
+            
+            # 기동 대기
+            echo "애플리케이션 기동 대기 중..."
+            sleep 30
+            
+            # 프로세스 확인
+            if pgrep -f "app-${{ steps.timestamp.outputs.timestamp }}.jar" > /dev/null; then
+              echo "배포 성공"
+            else
+              echo "배포 실패: 프로세스가 실행되지 않음"
+              exit 1
+            fi
 ```
 
 ### 8-3. 환경변수 관리
