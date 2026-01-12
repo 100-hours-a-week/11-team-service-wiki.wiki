@@ -313,15 +313,13 @@ t3.xlarge는 vCPU가 4개로, small과 medium 대비 2배 많은 16GB입니다. 
 각 플랫폼의 공식 요금 페이지를 참고하여 서울 리전 기준으로 온디맨드 인스턴스 가격을 조사했습니다.
 [AWS](https://aws.amazon.com/ko/ec2/pricing/on-demand/), [Azure](https://azure.microsoft.com/ko-kr/pricing/details/virtual-machines/linux/#pricing), [GCP](https://cloud.google.com/compute/vm-instance-pricing?hl=ko#general-purpose-machine-type-family)
 
-(작성 필요)
-
 <p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>4GB 메모리 기준 비교</strong></p>
 <div class="overflow-x-auto w-full px-2 mb-6">
 서비스 제공자 | 인스턴스명 | vCPU | RAM | 시간당 (USD) | 월간 (USD)
 -- | -- | -- | -- | -- | --
 AWS | t3.medium | 2 | 4GiB | $0.052 | $37.96
 Azure | B2ls v2 | 2 | 4GiB | $0.0478 | $34.89
-GCP | N2 커스텀 | 2 | 4GiB | $0.10959722 | $78.84
+GCP | N2 커스텀 | 2 | 4GiB | $0.09274561 | $67.7
 </div>
 
 GCP 커스텀 인스턴스 가격 책정 계산 방법
@@ -332,7 +330,6 @@ RAM 1GiB당 $0.00571305 / 1 gibibyte hour
 
 총 비용 = [(vCPU 개수 × vCPU 시간당 가격) + (메모리 GB × 메모리 시간당 가격)] × 1.05
 
-
 <p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>8GB 메모리 기준 비교</strong></p>
 <div class="overflow-x-auto w-full px-2 mb-6">
 서비스 제공자 | 인스턴스명 | vCPU | RAM | 시간당 (USD) | 월간 (USD)
@@ -340,6 +337,16 @@ RAM 1GiB당 $0.00571305 / 1 gibibyte hour
 AWS | t3.large | 2 | 8GiB | $0.104 | $75.92
 Azure | B2s v2 | 2 | 8GiB | $0.0957 | $69.86
 GCP | N2 | 2 | 8GiB | $0.124718 | $91.04
+
+**비교 결과**
+세개의 플랫폼에서 t3.medium, t3.large 두 개의 인스턴스 타입을 기준으로 타 클라우드와 비교했을 때 GCP가 가장 비싼 가격대를 형성하고, Azure가 가장 저렴한 가격대를 형성하고 있습니다. AWS는 Azure보다 소폭 비싼편에 속하지만 그 차이가 GCP만큼 큰 차이를 보이지 않습니다.
+
+다만 GCP가 상대적으로 비싼 이유에 대해서 조사해본 결과 GCP는 월 사용량에 25% 이상을 사용할 시 N타입 인스턴스 같은 경우에는 20%센트 할인을 해줍니다. t3.medium과 비슷한 성능에서의 가격은 할인 적용 후에도 큰 차이가 존재하지만, t3.large급의 인스턴스에서는 $72.832 정도의 할인을 받을 수 있어 AWS보다 약 3달러 정도 저렴하였습니다.
+
+다만 그럼에도 불구하고, AWS가 아닌 타 플랫폼으로 넘어가야 할 만큼의 비용적 절감이 다소 크지 않기 때문에, 기존 AWS 클라우드 서비스에서 t3.medium을 사용하는 것을 최종선택하였습니다.
+
+ 
+
 
 </div>
 
