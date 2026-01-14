@@ -128,6 +128,7 @@ https://www.erdcloud.com/d/DQsgxjW8o72fiTCWg
 1. [API 인증 흐름](API 인증 흐름 링크)
 2. [API 응답 규격](응답 규격 링크)
 3. [에러 메세지 목록](에러 목록 링크)
+[RESTAPI Best Practices](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/REST-API-Best-Practices)
 
 <br />
 
