@@ -129,6 +129,7 @@ deploy |
 2. [API 응답 규격](응답 규격 링크)
 3. [에러 메세지 목록](에러 목록 링크)
 
+[API 설계 Google sheets](https://docs.google.com/spreadsheets/d/1cYXi4W3n6atkYJTXWmD8vjIOH8jCiYJ8lJofMHkEyPA/edit?gid=1988172493#gid=1988172493)
 [RESTAPI Best Practices](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/REST-API-Best-Practices)
 
 <br />
