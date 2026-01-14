@@ -120,8 +120,9 @@ deploy |
 ## ERD
 > - [1단계 백엔드 테이블 정의서 및 설계 근거](1단계-백엔드-테이블-정의서-및-설계-근거)
 <br />
-[erdcloud 링크](https://www.erdcloud.com/d/DQsgxjW8o72fiTCWg)
 <br />
+
+[ERDCloud](https://www.erdcloud.com/d/DQsgxjW8o72fiTCWg)
 
 ## API
 1. [API 인증 흐름](API 인증 흐름 링크)
