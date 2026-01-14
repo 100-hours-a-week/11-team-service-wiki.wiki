@@ -414,8 +414,130 @@ jobs:
 
 개발자가 로그인 기능을 개발하여 프로덕션에 배포하는 과정을 예시로 설명한다.
 
+**Step 1: 로컬 개발**
+
+개발자는 `feature/login` 브랜치를 생성하여 로그인 기능을 개발한다. 로컬에서 단위 테스트를 수행하여 기본적인 동작을 확인한 뒤 커밋한다.
+
+```bash
+$ git checkout -b feature/login
+# 로그인 기능 개발...
+$ git add .
+$ git commit -m "feat: 로그인 기능 구현"
+$ git push origin feature/login
+```
+
+**Step 2: develop 브랜치로 PR 생성 및 머지**
+
+GitHub에서 `feature/login` → `develop` 브랜치로 PR을 생성한다. PR 생성 시 CI 파이프라인이 자동 실행되어 빌드, 테스트, 정적 분석을 수행한다. CI가 통과하고 코드 리뷰가 완료되면 develop 브랜치로 머지한다.
+
+머지와 동시에 CD 파이프라인이 트리거되어 개발 서버에 자동 배포된다. 배포 완료 후 Health Check가 수행되고, 성공 시 Discord로 알림이 발송된다.
+
+```
+[Discord 알림]
+✅ 개발 서버 배포 성공
+app-20260114-1430.jar
+```
+
+**Step 3: 개발 서버에서 통합 테스트**
+
+개발 서버에서 로그인 기능이 다른 기능들과 정상적으로 연동되는지 확인한다. API 호출 테스트, 프론트엔드 연동 테스트 등을 수행한다.
+
+**Step 4: release 브랜치로 PR 생성 및 머지**
+
+개발 서버 검증이 완료되면 `develop` → `release` 브랜치로 PR을 생성한다. CI 통과 후 머지하면 스테이징 서버에 자동 배포된다.
+
+**Step 5: 스테이징 서버에서 QA**
+
+스테이징 서버에서 QA를 수행한다. 실제 운영 환경과 동일한 조건에서 로그인 기능의 정상 동작을 최종 확인한다. 버그가 발견되면 release 브랜치에서 수정 후 다시 배포한다.
+
+**Step 6: main 브랜치로 PR 생성 및 프로덕션 배포**
+
+QA가 완료되면 `release` → `main` 브랜치로 PR을 생성한다. 권한자가 PR을 승인하고 머지하면 프로덕션 서버에 자동 배포된다.
+
+```
+[Discord 알림]
+✅ 프로덕션 배포 성공
+app-20260114-1800.jar
+```
+
+**Step 7: 프로덕션 모니터링**
+
+배포 직후 30분간 집중 모니터링을 수행한다. 로그에서 에러가 발생하지 않는지, API 응답 시간이 정상인지 확인한다.
+
+```bash
+# 로그 실시간 확인
+$ tail -f backend.log | grep -i error
+```
+
+---
+
 ### 9-2. 롤백 시나리오
 
 프로덕션 배포 후 문제가 발생한 경우의 대응 과정이다.
+
+**상황: 로그인 기능 배포 후 500 에러 발생**
+
+프로덕션 배포 30분 후, 사용자로부터 로그인이 안 된다는 문의가 접수되었다. 로그를 확인해보니 `NullPointerException`이 발생하고 있다.
+
+**Step 1: 장애 인지 및 판단**
+
+로그에서 에러 빈도와 영향 범위를 파악한다. 로그인 기능 전체가 동작하지 않는 심각한 상황으로 판단되면 즉시 롤백을 결정한다.
+
+```bash
+# 에러 로그 확인
+$ tail -100 backend.log | grep -i exception
+java.lang.NullPointerException: Cannot invoke method on null object
+    at com.example.login.LoginService.authenticate(LoginService.java:45)
+```
+
+**Step 2: 롤백 실행**
+
+현재 버전을 종료하고 이전 안정 버전으로 롤백한다.
+
+```bash
+# 현재 프로세스 종료
+$ pkill -f "app-.*\.jar"
+
+# 이전 버전 확인
+$ ls -lt /home/ubuntu/backend/app-*.jar
+-rw-r--r-- 1 ubuntu ubuntu 45M Jan 14 18:00 app-20260114-1800.jar  # 현재 (문제)
+-rw-r--r-- 1 ubuntu ubuntu 44M Jan 14 14:30 app-20260114-1430.jar  # 이전 (안정)
+
+# 이전 버전 실행
+$ nohup java -jar app-20260114-1430.jar > backend.log 2>&1 &
+
+# Health Check
+$ curl http://localhost:8080/api/health
+{"status":"UP"}
+```
+
+**Step 3: 롤백 완료 확인 및 알림**
+
+롤백 후 로그인 기능이 정상 동작하는지 확인한다. 정상 복구되면 팀에 롤백 완료를 알린다.
+
+```
+[Discord 알림]
+⚠️ 프로덕션 롤백 수행
+문제 버전: app-20260114-1800.jar
+복구 버전: app-20260114-1430.jar
+원인: 로그인 기능 NullPointerException
+```
+
+**Step 4: 원인 분석 및 핫픽스**
+
+롤백으로 서비스가 안정화된 후, 문제의 원인을 분석한다. 원인이 파악되면 `hotfix/login-npe` 브랜치에서 수정 후 다시 배포 프로세스를 진행한다.
+
+```bash
+$ git checkout -b hotfix/login-npe
+# 버그 수정...
+$ git commit -m "fix: 로그인 시 null 체크 추가"
+$ git push origin hotfix/login-npe
+```
+
+핫픽스는 release 브랜치가 아닌 main 브랜치에서 분기하여 작업하고, 수정 완료 후 main과 develop 브랜치 모두에 머지한다.
+
+**Step 5: 재배포 및 모니터링**
+
+핫픽스 배포 후 1시간 동안 집중 모니터링을 수행하여 동일한 문제가 재발하지 않는지 확인한다.
 
 ---
