@@ -119,8 +119,6 @@ deploy |
 
 ## ERD
 > - [1단계 백엔드 테이블 정의서 및 설계 근거](1단계-백엔드-테이블-정의서-및-설계-근거)
-<br />
-<br />
 
 [ERDCloud](https://www.erdcloud.com/d/DQsgxjW8o72fiTCWg)
 
@@ -130,6 +128,7 @@ deploy |
 3. [에러 메세지 목록](에러 목록 링크)
 
 [API 설계 Google sheets](https://docs.google.com/spreadsheets/d/1cYXi4W3n6atkYJTXWmD8vjIOH8jCiYJ8lJofMHkEyPA/edit?gid=1988172493#gid=1988172493)
+
 [RESTAPI Best Practices](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/REST-API-Best-Practices)
 
 <br />
