@@ -7,7 +7,7 @@
 [1-5. 기대효과](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/4%EB%8B%A8%EA%B3%84-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC/#1-5-%EA%B8%B0%EB%8C%80%ED%9A%A8%EA%B3%BC)<br>
 [2. 컨테이너화 범위 결정](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/4%EB%8B%A8%EA%B3%84-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC/#2-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B2%94%EC%9C%84-%EA%B2%B0%EC%A0%95)<br>
 [2-1. 판단 기준](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/4%EB%8B%A8%EA%B3%84-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC/#2-1-%ED%8C%90%EB%8B%A8-%EA%B8%B0%EC%A4%80)<br>
-[2-2. 컨테이너 대상 및 이유](#2-2.-컨테이너-대상-및-이유)
+[2-2. 컨테이너 대상 및 이유](#2-2-컨테이너-대상-및-이유)
 ---
 ## 1. 도입 배경
 
