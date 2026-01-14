@@ -43,6 +43,7 @@ DELETE | 리소스를 삭제할 때 사용
 <ul>
 <li><strong>200 OK</strong>: 요청이 정상적으로 처리된 경우</li>
 <li><strong>201 Created</strong>: 리소스 생성이 성공적으로 완료된 경우</li>
+<li><strong>202 Accepted: 요청은 정상적으로 접수되었으나 비동기 처리로 인해 아직 완료되지 않은 경우</li>
 <li><strong>204 No Content</strong>: 요청은 성공했으나 응답 본문이 필요 없는 경우 (예: 삭제)</li>
 </ul>
 <p><strong>클라이언트 오류</strong></p>
@@ -51,6 +52,7 @@ DELETE | 리소스를 삭제할 때 사용
 <li><strong>401 Unauthorized</strong>: 인증 정보가 없거나 유효하지 않은 경우</li>
 <li><strong>403 Forbidden</strong>: 인증은 되었으나 접근 권한이 없는 경우</li>
 <li><strong>404 Not Found</strong>: 요청한 리소스가 존재하지 않는 경우</li>
+<li><strong>422 Unprocessable Entity: 요청 형식은 올바르지만 비즈니스 로직 또는 의미적 검증에 실패한 경우</li>
 </ul>
 <p><strong>서버 오류</strong></p>
 <ul>
