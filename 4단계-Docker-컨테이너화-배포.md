@@ -40,7 +40,7 @@ Single Point of Failure 단일 장애지점
 
 ### 1-2. 왜 다중 인스턴스가 아닌 컨테이너인가
 
-[빅뱅 배포 방식의 한계](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/4%EB%8B%A8%EA%B3%84-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC/_edit#1-1-%EB%B9%85%EB%B1%85-%EB%B0%B0%ED%8F%AC-%EB%B0%A9%EC%8B%9D%EC%9D%98-%ED%95%9C%EA%B3%84)를 극복하기 위해서 컨테이너화를 검토하였습니다. 
+[빅뱅 배포 방식의 한계](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/4%EB%8B%A8%EA%B3%84-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC#1-1-%EB%B9%85%EB%B1%85-%EB%B0%B0%ED%8F%AC-%EB%B0%A9%EC%8B%9D%EC%9D%98-%ED%95%9C%EA%B3%84)를 극복하기 위해서 컨테이너화를 검토하였습니다. 
 
 > **(문서 초안 작성을 위한 생각 정리)(작성필요)** <br>
 **개발 환경 구성의 불편함은 충분히 팀원들과 함께 소통하면서 환경을 구축 할 수 있음.** <br>
