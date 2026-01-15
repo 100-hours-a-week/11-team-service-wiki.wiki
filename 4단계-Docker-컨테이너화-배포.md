@@ -159,7 +159,7 @@ DB를 컨테이너로의 사용 대신 RDS를 통한 관리를 선택한 이유�
 ## 3. 아키텍처 설계
 
 ### 3-1. 전체 아키텍처 구조 다이어그램
-<img width="2241" height="1871" alt="image" src="https://github.com/user-attachments/assets/4345f915-c2a1-4031-a12d-976cc607a9e7" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/4345f915-c2a1-4031-a12d-976cc607a9e7" />
 
 
 **3-1-1. 역할별 인스턴스 분리**
@@ -177,7 +177,7 @@ DB를 컨테이너로의 사용 대신 RDS를 통한 관리를 선택한 이유�
     - 장애 발생 시 전체 서비스가 다운되는 것이 아니라 살아있는 상태를 유지시키기 위한 가용성 확보가 필요하다.
 
 ### 3-2. 컨테이너 구조 다이어그램
-<img width="436" height="431" alt="4단계 drawio" src="https://github.com/user-attachments/assets/e7113767-dde6-47e1-b48f-0bb65a3afcad" />
+<img width="436" alt="4단계 drawio" src="https://github.com/user-attachments/assets/e7113767-dde6-47e1-b48f-0bb65a3afcad" />
 
 ### 3-3. 역할별 인스턴스 분리 전략 및 이유
 
@@ -350,7 +350,7 @@ CMD ["uvicorn", "main:app", "--host=0.0.0.0", "--port=8000"]
 
 ### 5-1 배포 아키텍처
 
-<img width="1041" height="972" alt="4단계-배포 아키텍처 drawio (2)" src="https://github.com/user-attachments/assets/9c8270af-c4bc-46bc-b75c-7a99610e187d" />
+<img width="1041" alt="4단계-배포 아키텍처 drawio (2)" src="https://github.com/user-attachments/assets/9c8270af-c4bc-46bc-b75c-7a99610e187d" />
 
 ## 6. 한계점, 장애 발생 지점 분석
 
