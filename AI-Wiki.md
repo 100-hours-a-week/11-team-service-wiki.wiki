@@ -20,3 +20,5 @@ A brief description of what this project does and who it's for
 [[데이터 컨텍스트 보강 설계]]
 
 [[표준화된 도구 통합 및 외부 API 설계]]
+
+[[모델 선정 과정]]
