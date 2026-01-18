@@ -54,6 +54,9 @@
     - `job_applications (1) : ai_applicant_evaluation (0..1)`
         - 하나의 지원은 최신 종합평가 결과 1건만 유지
         - 재평가 시 기존 row를 UPDATE하는 구조
+## **API 명세**
+<img width="803" height="279" alt="image" src="https://github.com/user-attachments/assets/ec6af03e-eee9-4066-b36a-8ecb8448c79f" />
+
 
 ### AI 종합분석 요청 API
 
