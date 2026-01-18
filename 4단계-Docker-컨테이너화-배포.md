@@ -160,7 +160,7 @@ DB를 컨테이너로의 사용 대신 RDS를 통한 관리를 선택한 이유�
 ## 3. 아키텍처 설계
 
 ### 3-1. 전체 아키텍처 구조 다이어그램
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/4345f915-c2a1-4031-a12d-976cc607a9e7" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/1d9b380a-a1a6-4a71-b4d6-fe4f33496e4f" />
 
 
 **3-1-1. 역할별 인스턴스 분리**
@@ -179,6 +179,7 @@ DB를 컨테이너로의 사용 대신 RDS를 통한 관리를 선택한 이유�
 
 ### 3-2. 컨테이너 구조 다이어그램
 <img width="436" alt="4단계 drawio" src="https://github.com/user-attachments/assets/e7113767-dde6-47e1-b48f-0bb65a3afcad" />
+
 
 ### 3-3. 역할별 인스턴스 분리 전략 및 이유
 본 아키텍처에서는 서비스의 안정성, 확장성, 장애 격리를 위해 **역할 단위로 인스턴스를 분리**하는 전략을 채택하였습니다. 각 인스턴스는 하나의 주요 책임을 가지며, 컨테이너 단위로 배포, 운영합니다. 
