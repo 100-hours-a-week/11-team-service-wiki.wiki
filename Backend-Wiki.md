@@ -71,11 +71,9 @@ import 순서 | java → javax → org.springframework → 외부 → 내부 패
 <li>
 <p>제목은 다음 대소문자 스타일 중 하나를 따라야 합니다:</p>
 <ul>
-<li>sentence-case</li>
-<li>start-case</li>
-<li>pascal-case</li>
-<li>upper-case</li>
-<li>lower-case</li>
+<li>
+<p>제목은 sentence-case를 사용합니다. <br>예시: feat: 채팅방 입장 조건 검증 추가 </p>
+</li>
 </ul>
 </li>
 <li>
