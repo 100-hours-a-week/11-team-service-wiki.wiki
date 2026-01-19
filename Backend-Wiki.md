@@ -108,7 +108,6 @@ deploy |
 <li>코드 리뷰를 거친 후 병합을 수행합니다.</li>
 </ul>
 <p>이 컨벤션을 준수하여 팀의 코드 품질을 유지하고 원활한 협업을 진행합시다!</p>
-<!-- notionvc: template-id-placeholder -->
 
 <br />
 
