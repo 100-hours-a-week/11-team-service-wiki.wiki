@@ -33,7 +33,7 @@
 -- | -- | --
 charset | utf-8 | 한글 및 특수문자 사용이 잦아 문자 인코딩 이슈를 방지하기 위함
 end_of_line | lf | macOS·Linux 환경 기준으로 개발하여 개행 차이로 인한 diff를 줄이기 위함
-indent_style | space | 탭 혼용으로 인한 가독성 저하를 방지하고 일관된 들여쓰기를 유지하기 위함
+indent_style | tab | space가 아닌 탭 사용으로 통일
 insert_final_newline | true | 파일 끝 개행을 유지하여 diff 안정성과 POSIX 표준을 맞추기 위함
 trim_trailing_whitespace | true | 의미 없는 공백으로 인한 불필요한 변경 사항을 제거하기 위함
 max_line_length | 120 | 코드 리뷰 시 가독성을 유지하면서도 과도한 줄바꿈을 방지하기 위한 기준
@@ -48,7 +48,7 @@ max_line_length | 120 | 코드 리뷰 시 가독성을 유지하면서도 과도
 변수명 및 메서드명 | camelCase 사용 (예: jobMasterId, createChatRoom) — Java 관례를 따르고 코드 흐름을 자연스럽게 읽기 위함
 상수명 | UPPER_SNAKE_CASE 사용 (예: MAX_PARTICIPANTS) — 상수임을 한눈에 구분하기 위함
 패키지명 | lowercase 사용, 도메인 기준 계층 구조 유지 — URL/파일 시스템 호환성과 도메인 책임 분리를 명확히 하기 위함
-탭 사용 | 탭 사용 금지, space 4칸 사용 — IDE 설정 차이로 인한 들여쓰기 깨짐을 방지하기 위함
+탭 사용 | 탭 사용
 줄 바꿈 | 한 줄에 하나의 의미 있는 문장만 작성 — 디버깅 및 리뷰 시 변경 지점을 빠르게 파악하기 위함
 최대 라인 길이 | 120자 초과 시 줄 바꿈 — 화면 분할 환경에서도 코드 가독성을 유지하기 위함
 제어문 블록 {} | 모든 제어문에 중괄호 필수 사용 — 향후 로직 확장 시 실수로 인한 버그를 방지하기 위함
