@@ -9,5 +9,5 @@
 # 마일스톤별 수행 내용 
 ## [ M1 - 빅뱅 배포 구현](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M1-%E2%80%90-%EB%B9%85%EB%B1%85-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%ED%98%84)
 
-## [M2 - 빅뱅 배포용 CI/CD 파이프라인 구현 (기본 자동화) ] 
+## [M2 - 빅뱅 배포용 CI/CD 파이프라인 구현 (기본 자동화) ](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M2-%E2%80%90-%EB%B9%85%EB%B1%85-%EB%B0%B0%ED%8F%AC%EC%9A%A9-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%ED%98%84-(%EA%B8%B0%EB%B3%B8-%EC%9E%90%EB%8F%99%ED%99%94))
 ## [M3 - IaC 를 활용한 인프라(VPC, EC2, SG) 변환](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M3--%E2%80%90-IaC-%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC(VPC,-EC2,-SG)-%EB%B3%80%ED%99%98)
