@@ -7,4 +7,4 @@
 ---
 
 # 마일스톤별 수행 내용 
-## [[ M1 - 빅뱅 배포 구현]]
+## [ M1 - 빅뱅 배포 구현](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M1-%E2%80%90-%EB%B9%85%EB%B1%85-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%ED%98%84)
