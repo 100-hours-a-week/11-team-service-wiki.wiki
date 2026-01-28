@@ -62,6 +62,7 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 
 **CI Workflow**
 
+[**ci.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/backend/ci.yml)
 
 ### 1.2.3 Ai
 
@@ -70,6 +71,7 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 <img width="600" src
 ="https://github.com/user-attachments/assets/600660f8-012f-48b6-9a86-ca29d76e22b8" />
 
+[**ci.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/ai/ci.yml)
 
 **CI Workflow**
 
