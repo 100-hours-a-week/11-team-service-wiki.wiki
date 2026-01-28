@@ -12,6 +12,7 @@
 <img width="700" alt="ci-cd-ci drawio_1" src="https://github.com/user-attachments/assets/4c5419e5-d495-40f2-a254-6f53e88f9ac4" />
 
 **배포방식을 통일화 하기 위한 아티팩트 저장소 변경**
+
 **변경 배경**
 
 구분 | 기존 방식 | 문제점
@@ -19,11 +20,17 @@
 main | S3에서 아티팩트 다운로드 | 브랜치별 배포 방식 불일치
 develop | GitHub Artifacts → SCP 전송 | 관리 복잡성 증가
 
-기존에는 main 브랜치와 develop 브랜치가 서로 다른 배포 방식을 사용하고 있었습니다. main 브랜치는 S3에서 아티팩트를 다운로드하여 배포하고, develop 브랜치는 GitHub Artifacts에 30일간 저장한 뒤 SCP로 전송하는 방식이었습니다. 이러한 불일치를 해소하고자 저장소를 통일하기로 결정했습니다.
+기존에는 main 브랜치와 develop 브랜치가 서로 다른 배포 방식을 사용하고 있었습니다.
+
+main 브랜치는 S3에서 아티팩트를 다운로드하여 배포하고, develop 브랜치는 GitHub Artifacts에 30일간 저장한 뒤 SCP로 전송하는 방식이었습니다. 이러한 불일치를 해소하고자 저장소를 통일하기로 결정했습니다.
 
 **변경 내용**
+
 모든 빌드 결과물을 S3로 통일
 
-모든 빌드 결과물을 S3에 업로드하는 것으로 통일했습니다. main 브랜치의 빌드 결과물은 `/releases/{version}/be-0.0.1.jar` 경로에 영구 보관되며, develop 브랜치의 빌드 결과물은 `/snapshot/{version}/be-0.0.1-SNAPSHOT.jar` 경로에 저장되어 릴리즈와 스냅샷이 명확히 구분됩니다.
+모든 빌드 결과물을 S3에 업로드하는 것으로 통일했습니다.
+
+main 브랜치의 빌드 결과물은 `/releases/{version}/be-0.0.1.jar` 경로에 영구 보관되며, develop 브랜치의 빌드 결과물은 `/snapshot/{version}/be-0.0.1-SNAPSHOT.jar` 경로에 저장되어 릴리즈와 스냅샷이 명확히 구분됩니다.
 
 S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일이 지나면 삭제되도록 규칙을 추가하였습니다.
+<details> <summary> S3 수명 주기 규칙 설정 </summary> <img width="600" src="https://github.com/user-attachments/assets/e6abac69-dfcd-499e-921b-1b023f5e87e9" /> </details>
