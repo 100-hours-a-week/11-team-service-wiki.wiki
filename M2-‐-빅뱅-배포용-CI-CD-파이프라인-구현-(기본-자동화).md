@@ -38,7 +38,7 @@
 
 라인 다이어그램 (구현 후)**
 
-<img width="700" alt="ci-cd-ci drawio_1" src="https://github.com/user-attachments/assets/dae7c280-f885-4fc5-a8b1-39c39434a298" /><br>
+<img width="700" alt="ci-cd-ci drawio_1" src="https://github.com/user-attachments/assets/96ffc238-25c9-44e3-9e2a-d22649103e23" /><br>
 
 <br>
 
