@@ -19,7 +19,7 @@
 
 <br>
 
-## 1.1 배포방식을 통일화 하기 위한 아티팩트 저장소 변경
+## 1.1. 배포방식을 통일화 하기 위한 아티팩트 저장소 변경
 
 ### 변경 배경
 
@@ -41,9 +41,9 @@ main 브랜치의 빌드 결과물은 `/releases/{version}/be-0.0.1.jar` 경로�
 S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일이 지나면 삭제되도록 규칙을 추가하였습니다.
 <img width="600" src="https://github.com/user-attachments/assets/e6abac69-dfcd-499e-921b-1b023f5e87e9" /> 
 
-## 1.2 CI 파이프라인 구현
+## 1.2. CI 파이프라인 구현
 
-### 1.2.1 Frontend
+### 1.2.1. Frontend
 
 **CI 파이프라인 다이어그램**
 
@@ -53,7 +53,7 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 
 [**ci.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/frontend/ci.yml)
 
-### 1.2.2 backend
+### 1.2.2. backend
 
 **CI 파이프라인 다이어그램**
 
@@ -64,7 +64,7 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 
 [**ci.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/backend/ci.yml)
 
-### 1.2.3 Ai
+### 1.2.3. Ai
 
 **CI 파이프라인 다이어그램**
 
@@ -82,3 +82,135 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 
 <img width="600" src
 ="https://github.com/user-attachments/assets/10ce0c66-1265-4ac1-b853-0990707ef09c" />
+
+## 2.1 인스턴스 추가 세팅 사항
+
+릴리즈 배포물을 다운로드 하는 단계에서, EC2의 S3 접근 권한이 필요하여 아래 두 단계를 추가로 진행했습니다. 
+
+- EC2에 S3 읽기 권한 IAM role 부여
+- 인스턴스에 aws cli 설치
+
+## 2.2 CD 파이프라인 구현
+
+### 2.2.1. Frontend
+
+**CD 파이프라인 다이어그램**
+<img width="600" src="" />
+
+**CD Workflow**
+<img width="600" src="" />
+
+### 2.2.2. backend
+
+**CD 파이프라인 다이어그램**
+<img width="600" src="" />
+
+**CD Workflow**
+<img width="600" src="" />
+
+### 2.2.3. Ai
+
+**CD 파이프라인 다이어그램**
+<img width="600" src="" />
+
+**CD Workflow**
+<img width="600" src="" />
+
+# 3. 트러블 슈팅
+
+## 3.1. 문제 발생 배경
+
+CI 파이프라인의 빌드 속도를 개선하기 위해 테스트 환경에서 MySQL 대신 H2 인메모리 데이터베이스를 사용하도록 구성했습니다. H2는 별도의 데이터베이스 서버 없이 JVM 내에서 실행되어 CI 환경 구성이 단순하고 테스트 실행 속도가 빠르다는 장점이 있습니다.
+
+## 3.2. 문제 현상
+
+CI 파이프라인은 정상적으로 통과했으나, 실제 배포 환경에서 애플리케이션 실행 시 데이터베이스 스키마 구조 불일치로 인한 배포 실패로 이어졌습니다.
+
+```
+Schema-validation: 
+wrong column type encountered in 
+column [fingerprint_hash] in table [job_posts]; 
+found [char (Types#CHAR)], 
+but expecting [varchar(64) (Types#VARCHAR)]
+```
+
+## 3.3. 문제원인 분석
+
+### 3.3.1. 테스트 환경과 운영 환경의 불일치
+
+CI 환경에서는 H2 데이터베이스와 `ddl-auto: create-drop` 설정을 사용하여 애플리케이션 실행 시 스키마가 자동 생성됩니다. 반면 배포 환경에서는 MySQL을 사용하며, 스키마 변경이 자동으로 반영되지 않아 엔티티 구조와 실제 테이블 구조 간 불일치가 발생했습니다.
+
+### 3.3.1. H2와 MySQL 간의 SQL 방언 차이
+
+H2와 MySQL은 SQL 문법과 지원하는 데이터 타입에 차이가 있습니다. 예를 들어 MySQL 전용 문법이나 함수를 사용한 네이티브 쿼리는 H2 환경에서 검증되지 않습니다.
+
+### 3.3.3. 환경변수 및 설정 검증 부재**
+
+CI 환경에서 H2 전용 설정을 사용하기 때문에 MySQL 연결 정보, 환경변수 누락 등의 설정 오류를 사전에 감지하지 못했습니다.
+
+### 해결 방안 검토
+
+**방안 1: 데이터베이스 마이그레이션 도구 도입 (Flyway / Liquibase)**
+
+**개요**
+
+SQL 기반 또는 XML/YAML 기반의 마이그레이션 스크립트를 버전 관리하여 스키마 변경 이력을 추적하고, 애플리케이션 실행 시 자동으로 마이그레이션을 수행합니다.
+
+**장점**
+
+- 스키마 변경 이력을 코드로 관리하여 추적 및 롤백 가능
+- 운영 환경에서 안전한 스키마 변경 보장
+- 팀원 간 스키마 변경 사항 공유 용이
+
+**단점**
+
+- 도구 학습 및 초기 설정 비용 발생
+- 모든 스키마 변경 시 DDL 스크립트 작성 필요
+- MVP 단계에서 잦은 스키마 변경 시 관리 부담 증가
+
+**방안 2: 개발환경 프로필 분리**
+
+**개요**
+
+Spring Profile을 활용하여 환경별로 `ddl-auto` 옵션을 다르게 설정합니다. 개발 환경에서는 `create-drop`으로 스키마를 자동 생성하고, 배포 환경에서는 `validate` 또는 `update`를 사용합니다.
+
+**장점**
+
+- 즉시 적용 가능, 추가 도구 학습 불필요
+- 개발 속도 저하 없이 빠른 이터레이션 가능
+
+**단점**
+
+- 운영 환경에서 `update` 사용 시 예기치 않은 스키마 변경 위험
+- 스키마 변경 이력 관리 불가
+- 데이터 마이그레이션 불가 (컬럼 이름 변경, 데이터 변환 등)
+
+## 3.4. 선택한 해결 방안
+
+```yml
+# application.yml
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+```
+
+```yml
+# application-dev.yml
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+```
+
+**선택 근거**
+
+현재 MVP 개발 단계에서는 빠른 기능 개발과 검증이 최우선 과제입니다. 스키마 변경이 빈번하게 발생하는 상황에서 매번 마이그레이션 스크립트를 작성하는 것은 개발 속도를 저하시킵니다. 프로필 분리 방식은 즉시 적용 가능하며, 추가 학습 비용 없이 당면한 문제를 해결할 수 있습니다.
+
+
+### 3.5. 향후 개선 계획
+
+MVP 이후 단계에서는 다음과 같은 개선을 진행할 예정입니다.
+
+1. **Flyway 도입**: 스키마 변경 이력을 버전 관리하여 안전한 배포 보장
+2. **프로덕션 환경 `ddl-auto: none` 전환**: Hibernate의 자동 스키마 변경을 완전히 비활성화하고 마이그레이션 도구로만 스키마 관리
