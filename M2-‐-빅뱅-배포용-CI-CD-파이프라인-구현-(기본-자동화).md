@@ -145,7 +145,7 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 
 [**cd.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/ai/cd.yml)
 
-# 3. 트러블 슈팅
+# 3. 트러블 슈팅 - 데이터베이스 스키마 구조 변경으로 인한 배포 실패
 
 ## 3.1. 문제 발생 배경
 
