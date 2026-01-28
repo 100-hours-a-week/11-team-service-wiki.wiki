@@ -46,6 +46,36 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 ### 1.2.1 Frontend
 
 **CI 파이프라인 다이어그램**
+
 <img width="600" src="https://github.com/user-attachments/assets/0fb9e495-5aa3-4b2e-bba7-06db55bdc4ad" />
 
+**CI Workflow**
 
+[**ci.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/frontend/ci.yml)
+
+### 1.2.2 backend
+
+**CI 파이프라인 다이어그램**
+
+<img width="600" src
+="https://github.com/user-attachments/assets/927e7b56-54ce-4637-a500-cbc1270c6f42" />
+
+**CI Workflow**
+
+
+### 1.2.3 Ai
+
+**CI 파이프라인 다이어그램**
+
+<img width="600" src
+="https://github.com/user-attachments/assets/600660f8-012f-48b6-9a86-ca29d76e22b8" />
+
+
+**CI Workflow**
+
+# 2. CD 파이프라인
+
+**CD 전체 파이프라인 다이어그램**
+
+<img width="600" src
+="https://github.com/user-attachments/assets/10ce0c66-1265-4ac1-b853-0990707ef09c" />
