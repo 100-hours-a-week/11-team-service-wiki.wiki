@@ -116,26 +116,32 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 ### 2.2.1. Frontend
 
 **CD 파이프라인 다이어그램**
-<img width="600" src="" />
+
+<img width="600" src="https://github.com/user-attachments/assets/e1ea6643-f259-4da8-8340-a55ea95ebfba" />
 
 **CD Workflow**
-<img width="600" src="" />
+
+[**cd.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/frontedn/cd.yml)
 
 ### 2.2.2. backend
 
 **CD 파이프라인 다이어그램**
-<img width="600" src="" />
+
+<img width="600" src="https://github.com/user-attachments/assets/92931ae5-93c0-4fad-b673-6dcdfb61c839" />
 
 **CD Workflow**
-<img width="600" src="" />
+
+[**cd.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/backend/cd.yml)
 
 ### 2.2.3. Ai
 
 **CD 파이프라인 다이어그램**
-<img width="600" src="" />
+
+<img width="600" src="https://github.com/user-attachments/assets/de61e297-9d93-4cea-b98b-bbeff3f0ca54" />
 
 **CD Workflow**
-<img width="600" src="" />
+
+[**cd.yml 소스코드**](https://github.com/100-hours-a-week/11-team-service-cloud/blob/develop/ci-cd/ai/cd.yml)
 
 # 3. 트러블 슈팅
 
