@@ -34,9 +34,11 @@
 
 <img width="700" alt="ci-cd drawio_1" src="https://github.com/user-attachments/assets/7f5c1d75-195f-4682-944c-0b4097417a8a" /><br>
 
-**CI 전체 파이프라인 다이어그램 (구현 후)**
+**CI 전체 파이프
 
-<img width="700" alt="ci-cd-ci drawio_1" src="https://github.com/user-attachments/assets/4c5419e5-d495-40f2-a254-6f53e88f9ac4" /><br>
+라인 다이어그램 (구현 후)**
+
+<img width="700" alt="ci-cd-ci drawio_1" src="https://github.com/user-attachments/assets/dae7c280-f885-4fc5-a8b1-39c39434a298" /><br>
 
 <br>
 
