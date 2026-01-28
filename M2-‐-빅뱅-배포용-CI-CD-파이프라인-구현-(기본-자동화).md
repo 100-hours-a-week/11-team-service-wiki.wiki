@@ -40,3 +40,11 @@ main 브랜치의 빌드 결과물은 `/releases/{version}/be-0.0.1.jar` 경로�
 
 S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일이 지나면 삭제되도록 규칙을 추가하였습니다.
 <img width="600" src="https://github.com/user-attachments/assets/e6abac69-dfcd-499e-921b-1b023f5e87e9" /> 
+
+## 1.2 CI 파이프라인 구현
+
+### Frontend
+
+<img width="600" src="https://github.com/user-attachments/assets/0fb9e495-5aa3-4b2e-bba7-06db55bdc4ad" />
+
+
