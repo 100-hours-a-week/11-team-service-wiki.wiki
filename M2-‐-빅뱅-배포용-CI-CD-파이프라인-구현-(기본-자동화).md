@@ -43,8 +43,9 @@ S3에 수명 주기 규칙 추가로  `snapshots/`  하위 디렉토리에 30일
 
 ## 1.2 CI 파이프라인 구현
 
-### Frontend
+### 1.2.1 Frontend
 
+**CI 파이프라인 다이어그램**
 <img width="600" src="https://github.com/user-attachments/assets/0fb9e495-5aa3-4b2e-bba7-06db55bdc4ad" />
 
 
