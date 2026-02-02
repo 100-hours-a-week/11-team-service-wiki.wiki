@@ -122,6 +122,11 @@ POST /api/v1/job-posting/analyze
 | `data.recruitment_status` | `string` | 채용 진행 상태 |
 | `data.recruitment_period` | `object` | 채용 기간 (시작/종료일) |
 | `data.ai_summary` | `string` | AI가 요약한 공고 핵심 내용 |
+| `data.evaluation_criteria` | `array` | 직무평가 역량 리스트 |
+| `data.evaluation_criteria[].name` | `string` | 직무역량 |
+| `data.evaluation_criteria[].description ` | `string` | 직무역량 설명 |
+
+
 
 > **💡 중복 공고 처리 (Duplicate Handling):**
 > 입력된 URL이 이미 분석된 이력이 있는 경우, 크롤링 및 AI 분석 과정을 생략하고 **DB에 저장된 최신 데이터를 즉시 반환**합니다.
@@ -175,7 +180,25 @@ curl -X POST https://api.example.com/api/v1/job-posting/analyze \
       "start_date": "2026-01-01",
       "end_date": "2026-01-31"
     },
-    "ai_summary": "클라우드 기반 마이크로서비스 아키텍처 경험을 가진 백엔드 개발자를 찾고 있으며, Java/Spring 생태계에 대한 깊은 이해가 필요합니다. DevOps 경험이 있다면 우대됩니다."
+    "ai_summary": "클라우드 기반 마이크로서비스 아키텍처 경험을 가진 백엔드 개발자를 찾고 있으며, Java/Spring 생태계에 대한 깊은 이해가 필요합니다. DevOps 경험이 있다면 우대됩니다.",
+    "evaluation_criteria": [
+      {
+        "name": "기술 적합성",
+        "description": "spring 사용 경험을 통한 백엔드 개발 능력"
+      },
+      {
+        "name": "학력 및 전공",
+        "description": "전기, 전자, 제어 공학 전공의 학사 이상 학력"
+      },
+      {
+        "name": "직무경험",
+        "description": "spring백엔드 대규모 시스템 구현 경험"
+      },
+      {
+        "name": "문제 해결 능력",
+        "description": "제품 유효성 검증 및 신뢰성 테스트를 통한 문제 해결 능력"
+      }
+    ]
   },
   "error": null
 }
