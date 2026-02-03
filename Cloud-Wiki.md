@@ -13,3 +13,4 @@
 ## [M3 - IaC 를 활용한 인프라(VPC, EC2, SG) 변환](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M3--%E2%80%90-IaC-%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC(VPC,-EC2,-SG)-%EB%B3%80%ED%99%98)
 ## M4 - SLI/SLO 설계 문서화 및 CD 검증
 ### [- SLI/SLO 설계 문서화](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/%5BM4%5D-%E2%80%90-SLI-SLO-%EC%84%A4%EA%B3%84)
+## [M5 - 수동 롤백 프로세스 정립 및 장애 알림 시스템 구축](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/%5BM5%5D-%EC%88%98%EB%8F%99-%EB%A1%A4%EB%B0%B1-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%A0%95%EB%A6%BD-%EB%B0%8F-%EC%9E%A5%EC%95%A0-%EC%95%8C%EB%A6%BC-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95)
