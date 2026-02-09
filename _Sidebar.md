@@ -15,4 +15,6 @@
 * [[Release Planning]]
 * [[Sprint Backlog]]
 * [[Sprint Planning]]
+* [[Sprint Review]]
 * [[Retrospective]]
+
