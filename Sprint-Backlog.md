@@ -42,6 +42,21 @@
 | 채용공고 화면 개발 | 2026년 1월 30일 → 2026년 1월 31일 | Daisy |
 | AI 종합평가 화면 개발 | 2026년 1월 31일 → 2026년 2월 1일 | Daisy |
 | QA | 2026년 2월 2일 → 2026년 2월 6일 | Daisy |
+| kakao OAuth 로그인/회원가입 구현 및 버그 수정 | 2026년 1월 19일 → 2026년 1월 26일 | Pete |
+| 채팅 도메인 기반 인프라 구축 | 2026년 1월 26일 → 2026년 1월 26일 | Pete |
+| [**채팅방 조회 및 생성 API**](https://github.com/100-hours-a-week/11-team-service-be/issues/55) | 2026년 1월 27일 → 2026년 1월 27일 | Pete |
+| [**JWT 필터 구현**](https://github.com/100-hours-a-week/11-team-service-be/issues/57) | 2026년 1월 27일 → 2026년 1월 27일 | Pete |
+| [**채팅방 상세 조회 및 입장 API**](https://github.com/100-hours-a-week/11-team-service-be/issues/60) | 2026년 1월 28일 → 2026년 1월 28일 | Pete |
+| [**채팅 메시지 조회 및 전송 API**](https://github.com/100-hours-a-week/11-team-service-be/issues/64) | 2026년 1월 29일 → 2026년 1월 29일 | Pete |
+| [**채팅방 입장 강퇴여부 확인 추가**](https://github.com/100-hours-a-week/11-team-service-be/issues/65) | 2026년 1월 30일 → 2026년 1월 31일 | Pete |
+| [**채팅방 관리 API (퇴장/강퇴/종료)**](https://github.com/100-hours-a-week/11-team-service-be/issues/68) | 2026년 1월 31일 → 2026년 1월 31일 | Pete |
+| [**Chat 도메인에서 필요한 데이터를 조회하기 위한 JobPosting 도메인 연동**](https://github.com/100-hours-a-week/11-team-service-be/issues/70) | 2026년 2월 01일 → 2026년 2월 01일 | Pete |
+| [**Chat 도메인에서 필요한 User 데이터 연동 구현**](https://github.com/100-hours-a-week/11-team-service-be/issues/75) | 2026년 2월 02일 → 2026년 2월 02일 | Pete |
+| [**Chat 도메인에서 필요한 File 데이터 연동 구현**](https://github.com/100-hours-a-week/11-team-service-be/issues/81) | 2026년 2월 02일 → 2026년 2월 03일 | Pete |
+| **채팅 [시스템 메시지 자동화](https://github.com/100-hours-a-week/11-team-service-be/issues/84)** | 2026년 2월 03일 → 2026년 2월 03일 | Pete |
+| 채팅 도메인 버그 수정 | 2026년 2월 03일 → 2026년 2월 06일 | Pete |
+| 채팅 도메인 화면 개발 | 2026년 2월 04일 → 2026년 2월 05일 | Pete |
+| QA | 2026년 2월 05일 → 2026년 2월 06일 | Pete |
 
 ## 풀스택 V2 스프린트 백로그
 
@@ -53,6 +68,16 @@
 지원공고 이력 수정 | 2026년 02월 11일 → 2026년 02월 12일 | Daisy |
 | 지원공고 서류 상세 /
 지원 공고 이력 리포트 | 2026년 02월 12일 → 2026년 02월 13일 | Daisy |
+| v1 개선사항 확인 | 2026년 02월 06일 → 2026년 02월 10일 | Pete |
+| v1 개선 | 2026년 02월 10일 → 2026년 02월 12일 | Pete |
+| 파일 메세지 전송 및
+파일(이력서, 포트폴리오) 
+불러오는 api 구현 | 2026년 02월 12일 → 2026년 02월 15일 | Pete |
+| 내가 참여 중인 채팅방 api 구현 | 2026년 02월 16일 → 2026년 02월 16일 | Pete |
+| 채팅방 (폴링 → 웹소켓) | 2026년 02월 17일 → 2026년 02월 22일 | Pete |
+| 채팅방 상대와 나와의 비교 api | 2026년 02월 22일 → 2026년 02월 24일 | Pete |
+| v2 개선 사항 리스트업 | 2026년 02월 25일 → 2026년 02월 27일 | Pete |
+| v2 QA | 2026년 02월 25일 → 2026년 02월 27일 | Pete |
 
 ## AI 스프린트 백로그 v1
 
@@ -77,5 +102,3 @@
 | 오픈 모델 모니터링 및 평가 | 2026년 2월 26일 → 2026년 2월 27일 | liam |
 | qa | 2026년 3월 2일 → 2026년 3월 6일 | liam |
 | 파인튜닝 | 2026년 3월 2일 → 2026년 3월 6일 | liam |
-
-.
