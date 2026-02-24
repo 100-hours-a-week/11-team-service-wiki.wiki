@@ -18,23 +18,23 @@ DB 마이그레이션 작업에 영향을 줄 요소는 데이터베이스의 �
 
 ### 데이터베이스 크기
 
-![image.png](attachment:05388cdf-b437-4c24-a013-b17950fdbfa2:image.png)
+<img width="930" height="628" alt="image1" src="https://github.com/user-attachments/assets/82bd0635-fef9-449d-b31e-fbbc1e6a73f7" />
 
 데이터베이스의 크기는 현재 1.6 MB 수준으로 매우 적은 수준임을 확인할 수 있었습니다. 
 
 ### 데이터베이스 작업량
 
-![image.png](attachment:c42ee871-af0d-4306-af2b-62b398cb87a2:image.png)
+<img width="930" height="628" alt="image2" src="https://github.com/user-attachments/assets/d337f56a-4ed5-4f85-b9b7-dd32db461e0e" />
 
 prod환경의 DB 작업량의 경우 모니터링 툴을 활용해 약 10분간 확인해본 결과 쓰기 작업이 1건도 발생하지 않는것을 확인했습니다.
 
 ### 평균 TPS
 
-![image.png](attachment:d553894c-8b99-487b-a77f-03770acc4b9f:image.png)
+<img width="365" height="111" alt="image3" src="https://github.com/user-attachments/assets/930c67ef-fd6f-4bae-9950-e92824b5d425" />
 
 평균 TPS 분석에 필요한 디비 실행 시간 값은 1566987 / 60 / 60 / 24 = 약 18.1 일임을 확인했습니다. 
 
-![image.png](attachment:c8633cf6-9cae-4b70-a897-9f5de861022f:image.png)
+<img width="344" height="151" alt="image4" src="https://github.com/user-attachments/assets/4bfa8fd2-8448-4296-ba46-e39c767de8fc" />
 
 약 18.1일 간 이루어진 수정, 쓰기, 삭제 작업 수는 114,153건으로 평균 TPS 값은 
 
