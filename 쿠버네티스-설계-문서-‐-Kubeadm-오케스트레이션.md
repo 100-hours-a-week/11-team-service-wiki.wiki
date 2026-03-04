@@ -13,7 +13,7 @@
 ~~예산 측면에서는, 올해 1월부터 3월까지 총 100만원의 지원금 아래 구축, 운영 작업을 수행해야 하는 상황입니다. 인프라 구축 고민 지점에 있어 비용 절감은 큰 요소로 작용하고 있는 상황입니다.~~ 
 
 ## 1.2. 기존 아키텍처 개요
-<img width="1425" height="1461" alt="V2_Infra drawio" src="https://github.com/user-attachments/assets/2347d7cd-b2f8-4662-921f-83a7deb6e49f" />
+<img width="600" alt="V2_Infra drawio" src="https://github.com/user-attachments/assets/2347d7cd-b2f8-4662-921f-83a7deb6e49f" />
 
 ### 1. 멀티 인스턴스
 
