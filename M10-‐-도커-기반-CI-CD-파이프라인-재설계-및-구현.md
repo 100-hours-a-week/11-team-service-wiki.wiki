@@ -66,7 +66,7 @@ main       → production 환경
 ## 4. 구현
 
 ### 4.1. CI 파이프라인 흐름
-<img width="600" alt="ci-v2 drawio" src="https://github.com/user-attachments/assets/f93d372d-a3d5-4f36-9e78-1f155a36f0bf" />
+<img width="700" alt="ci-v2 drawio" src="https://github.com/user-attachments/assets/f93d372d-a3d5-4f36-9e78-1f155a36f0bf" />
 
 
 ### 4.2. CD 파이프라인 흐름
