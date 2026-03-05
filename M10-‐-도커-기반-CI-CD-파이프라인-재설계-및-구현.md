@@ -71,7 +71,8 @@ main       → production 환경
 
 ### 4.2. CD 파이프라인 흐름
 
-> ✏️ 흐름도 작성
+<img width="700" alt="cd-v2 drawio" src="https://github.com/user-attachments/assets/c5957840-39b8-47ee-8a87-b885ff4709f3" />
+
 
 ### 4.3. 브랜치별 동작 비교
 
