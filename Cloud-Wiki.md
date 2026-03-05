@@ -17,5 +17,5 @@
 ## [M8 - 1차 배포 완료:  비용 예측 리포트 ](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M8-%E2%80%90-1%EC%B0%A8-%EB%B0%B0%ED%8F%AC-%EC%99%84%EB%A3%8C:--%EB%B9%84%EC%9A%A9-%EC%98%88%EC%B8%A1-%EB%A6%AC%ED%8F%AC%ED%8A%B8)
 ## [무중단 DB 마이그레이션 계획서](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/%EB%AC%B4%EC%A4%91%EB%8B%A8-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EA%B3%84%ED%9A%8D%EC%84%9C)
 ## [[무중단 DB 마이그레이션 보고서]]
-
 ## [M9 - 도커 기반 배포 구조 전환](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M9-%E2%80%90-%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%A1%B0-%EC%A0%84%ED%99%98)
+## [M10 - 도커 기반 CI/CD 파이프라인 재설계 및 구현](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M10-%E2%80%90-%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%9E%AC%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84)
