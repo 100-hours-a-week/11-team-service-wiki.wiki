@@ -680,11 +680,12 @@ Kubernetes는 컨트롤러 기반 구조를 통해 애플리케이션의 자가 
 
 Pod 내부 컨테이너가 비정상적으로 종료될 경우 kubelet이 자동으로 컨테이너를 재시작하며, 노드 장애가 발생할 경우 해당 노드에 배치된 Pod는 다른 노드로 재스케줄됩니다.
 
-또한 livenessProbe와 readinessProbe를 활용하여 애플리케이션 상태를 지속적으로 점검합니다.
+또한 startupProbe, livenessProbe와 readinessProbe를 활용하여 애플리케이션 상태를 지속적으로 점검합니다.
 
+- startupProbe: Spring 기반 애플리케이션은 초기 기동 시간이 상대적으로 길 수 있으므로, 필요 시 startupProbe를 함께 적용하여 초기 구동 중 livenessProbe에 의해 불필요한 재시작이 발생하지 않도록 할 계획입니다.
 - livenessProbe: 애플리케이션이 정상적으로 동작하지 않을 경우 컨테이너를 재시작합니다.
 - readinessProbe: Pod가 요청을 처리할 준비가 되었을 때만 Service 엔드포인트에 등록됩니다.
-- livenessProbe: Spring 기반 애플리케이션은 초기 기동 시간이 상대적으로 길 수 있으므로, 필요 시 startupProbe를 함께 적용하여 초기 구동 중 livenessProbe에 의해 불필요한 재시작이 발생하지 않도록 할 계획입니다.
+
 
 ```yaml
 startupProbe:
