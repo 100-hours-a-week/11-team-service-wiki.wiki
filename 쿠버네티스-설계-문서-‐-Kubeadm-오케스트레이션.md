@@ -1,17 +1,11 @@
 ## 목차
 
+## 목차
+
 - [1. 도입 배경](#1-도입-배경)
   - [1.1 서비스 배경](#11-서비스-배경)
   - [1.2 기존 아키텍처 개요](#12-기존-아키텍처-개요)
-    - [1. 멀티 인스턴스](#1-멀티-인스턴스)
-    - [2. AutoScalingGroup 사용](#2-autoscalinggroup-사용)
-    - [3. Terraform user_data 사용으로 인스턴스 가동 시 컨테이너 기동 자동화](#3-terraform-user_data-사용으로-인스턴스-가동-시-컨테이너-기동-자동화)
   - [1.3 기존 아키텍처의 한계점 및 쿠버네티스 도입을 통한 해결 방안](#13-기존-아키텍처의-한계점-및-쿠버네티스-도입을-통한-해결-방안)
-    - [1. 수평 확장 소요 시간 단축](#1-수평-확장-소요-시간-단축)
-    - [2. 새 버전 배포 과정의 용이화](#2-새-버전-배포-과정의-용이화)
-    - [3. YAML 파일 사용을 통한 디버깅 시간 감축](#3-yaml-파일-사용을-통한-디버깅-시간-감축)
-    - [4. 헬스체크의 세밀화](#4-헬스체크의-세밀화)
-    - [5. 효율적인 자원 사용](#5-효율적인-자원-사용)
   - [1.4 Kubeadm 선택 이유](#14-kubeadm-선택-이유)
 
 - [2. 아키텍처 설계](#2-아키텍처-설계)
@@ -20,8 +14,6 @@
   - [2.3 Kubernetes 클러스터 네트워크 아키텍처](#23-kubernetes-클러스터-네트워크-아키텍처)
     - [2.3.1 Control Plane 구성](#231-control-plane-구성)
   - [2.4 Worker Node 설계](#24-worker-node-설계)
-    - [General Worker Node Pool](#general-worker-node-pool)
-    - [AI Worker Node Pool](#ai-worker-node-pool)
   - [2.5 서비스 배포 구조](#25-서비스-배포-구조)
   - [2.6 네트워크 구성 (CNI)](#26-네트워크-구성-cni)
   - [2.7 환경 분리 전략](#27-환경-분리-전략)
@@ -35,26 +27,22 @@
     - [2.9.2 Node 단위 확장(Cluster Autoscaler)](#292-node-단위-확장cluster-autoscaler)
   - [2.10 상태 저장 데이터 처리 전략](#210-상태-저장-데이터-처리-전략)
   - [2.11 클러스터 컴포넌트 정리](#211-클러스터-컴포넌트-정리)
-    - [클러스터 필수 컴포넌트](#클러스터-필수-컴포넌트)
-    - [Cluster Networking Components](#cluster-networking-components)
-    - [서비스](#서비스)
-    - [운영에 필요한 추가 배포 요소](#운영에-필요한-추가-배포-요소)
-    - [모니터링](#모니터링)
 
 - [3. 오케스트레이션(Deployment/ReplicaSet) 및 운영 전략](#3-오케스트레이션deploymentreplicaset-및-운영-전략)
   - [3.1 Deployment/ReplicaSet 기반 파드 확장](#31-deploymentreplicaset-기반-파드-확장)
   - [3.2 Deployment 기반 Rolling Update(무중단 배포)](#32-deployment-기반-rolling-update무중단-배포)
-  - [3.3 Pod Anti-affinity](#33-pod-anti-affinity)
+  - [3.3 Pod-affinity와 Pod Anti-affinity](#33-pod-affinity와-pod-anti-affinity)
   - [3.4 장애 시 재시작 정책 및 자가 치유(Self-healing)](#34-장애-시-재시작-정책-및-자가-치유self-healing)
   - [3.5 배포 도구](#35-배포-도구)
   - [3.6 모니터링 및 장애 알림](#36-모니터링-및-장애-알림)
+  - [3.7 ConfigMap, Secret 명세](#37-configmap-secret-명세)
 
 - [부록 A](#부록-a)
   - [A-1. 애플리케이션 워크로드 (namespace: app)](#a-1-애플리케이션-워크로드-namespace-app)
   - [A-2. 클러스터 필수 시스템 (namespace: kube-system)](#a-2-클러스터-필수-시스템-namespace-kube-system)
   - [A-3. 트래픽 (namespace: ingress-nginx or ingress)](#a-3-트래픽-namespace-ingress-nginx-or-ingress)
   - [A-4. 오토스케일 (namespace: kube-system or autoscaler)](#a-4-오토스케일-namespace-kube-system-or-autoscaler)
-  - [A-5. 모니터링,로깅 (namespace: monitoring, logging)](#a-5-모니터링로깅-namespace-monitoring-logging)
+  - [A-5. 모니터링, 로깅 (namespace: monitoring, logging)](#a-5-모니터링-로깅-namespace-monitoring-logging)
   - [A-6. 스토리지 (namespace: openebs or kube-system) — 향후 도입](#a-6-스토리지-namespace-openebs-or-kube-system--향후-도입)
 
 # 1. 도입 배경
@@ -158,7 +146,6 @@ Managed Kubernetes인 EKS도 고려했지만 Kubernetes 구성 요소(Control Pl
 ## 2.2. 인프라 토폴로지 및 트래픽 흐름
 
 <img width="1468" alt="쿠버네티스3 drawio (2)" src="https://github.com/user-attachments/assets/092efd95-42ba-4257-8eeb-c760f81311c9" />
-
 Kubernetes 클러스터는 기존 서비스의 네트워크 구조를 유지하면서 Kubernetes 워크로드를 배치하는 방식으로 설계하였습니다.
 
 - **Public Subnet**
@@ -267,9 +254,19 @@ http://ai-service:8000
 
 ## 2.6. 네트워크 구성 (CNI)
 
-Kubernetes 네트워크 플러그인(CNI)은 **Calico**를 사용합니다.
+Kubernetes 네트워크 플러그인(CNI)은 Calico를, ipip 모드로 사용할 계획입니다. 
 
-Calico는 다음과 같은 이유로 선택하였습니다.
+Calico는 IPIP, VXLAN, BGP 등 여러 네트워크 방식을 제공합니다. 
+
+IPIP와 VXLAN은 오버레이 방식, BGP는 라우팅 기반 방식을 기반으로 합니다. 오버레이 방식은 BGP 사용 시 설정해 줘야 하는 BGP peer 설정, 토폴로지 설계 등의 단계 없이 구현이 가능해 더 구현이 더 간단하다는 장점을 갖습니다. 이와 같은 이유로 운영 복잡도를 낮추기 위해 오버레이 방식을 선택하였습니다. 
+
+오버레이 방식의 IPIP와 VXLAN을 비교하면, IPIP는 VXLAN과 달리 UDP 캡슐화를 거치지 않기에 더 적은 오버헤드를 만들어 조금 더 높은 성능을 보입니다. 따라서 IPIP를 최종 네트워크 방식으로 채택하였습니다. 
+
+```yaml
+ipipMode: Always
+```
+
+추가적으로 Calico는 다음과 같은 기능을 제공합니다.
 
 - NetworkPolicy 지원
 - 서비스 간 네트워크 접근 제어 가능
@@ -278,9 +275,28 @@ Calico는 다음과 같은 이유로 선택하였습니다.
 이를 통해 다음과 같은 정책 구현이 가능합니다.
 
 - Backend 서비스만 AI 서비스 접근 허용
+    
+    ```yaml
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: allow-backend-to-ai
+    spec:
+      podSelector:
+        matchLabels:
+          app: ai
+      policyTypes:
+        - Ingress
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels:
+                  app: backend
+    ```
+    
 - Web 서비스는 AI 서비스 직접 접근 차단 (web pod compromise 예방)
 
-이와 같은 정책을 통해 내부 서비스 간 통신 범위를 최소화하여 보안을 강화할 수 있습니다.
+이와 같은 정책을 통해 내부 서비스 간 통신 범위를 최소화하여 보안을 강화할 수 있을 것입니다.
 
 ## 2.7. 환경 분리 전략
 
@@ -396,7 +412,7 @@ resources:
     memory: 4Gi
 ```
 
-AI의 피크 트래픽은 “전체 사용자 트래픽”과 1:1로 비례하지 않고, **AI 기능(공고 분석/이력서 분석) 호출 비율**에 의해 결정됩니다. 따라서 초기에는 아래와 같은 방식으로 산정하였습니다.
+AI의 피크 트래픽은 “전체 사용자 트래픽”과 1:1로 비례하지 않고, **AI 기능(공고 분석/이력서 분석) 호출 비율**에 의해 결정됩니다. 따라서 초기에는 아래와 같은 방식으로 산정합니다.
 
 - (가정) 피크 시점 AI 호출이 전체 요청의 10%
 - (가정) AI Pod 1개가 처리 가능한 RPS = 20 (부하 테스트로 확인 예정)
@@ -462,7 +478,9 @@ staging
 
 애플리케이션 확장은 Horizontal Pod Autoscaler(HPA)를 통해 수행합니다. HPA는 CPU 또는 메모리 사용률을 기준으로 Pod 수를 자동으로 조절합니다.
 
-// 이유 필요 
+HPA는 평상시에는 불필요한 리소스 사용을 줄이고, 스파이크 트래픽 시에는 빠르게 Pod 수를 늘려 처리량을 확보하기 위해 적용합니다. 초기 기준은 구현 단순성을 고려하여 CPU 사용률 기반으로 설정하였습니다. 
+
+CPU 사용률 70%는 급격한 포화 상태에 도달하기 전에 확장을 시작하면서도 과도하게 민감한 확장을 방지하기 위한 초기값이며, 이후 부하 테스트와 운영 메트릭을 기반으로 조정할 계획입니다.
 
 - Web 서비스
     - 최소 Pod 수: 2
@@ -616,9 +634,13 @@ spec:
 
 이를 통해 배포 과정에서도 일정 수준 이상의 서비스 가용성을 유지할 것입니다. 
 
-## 3.3. Pod Anti-affinity
+## 3.3. Pod-affinity와 Pod Anti-affinity
+
+Pod Affinity는 통신 효율성을 높이기 위한 기술입니다. 서로 자주 통신하는 Pod들을 동일 노드 또는 동일 AZ와 같은 가까운 장애 도메인에 배치하는 전략을 취하여 네트워크 지연(latency)을 줄입니다. 하지만 본 서비스에서는 통신 효율보다 가용성을 더욱 중시하기에 초반에는 도입하지 않기로 결정했습니다. 이후 성능 병목 현상이 크게 발생하는 것이 관측될 경우 고려해 볼 계획입니다. 
 
 같은 종류의 Pod가 한 노드에 몰리는 경우, 해당 노드에 장애 발생 시 같은 종류의 Pod 여러 개가 한 번에 영향을 받게 됩니다. 이를 예방하기 위해 같은 종류의 Pod가 특정 노드에 집중되지 않도록 하는 Pod Anti-affinity를 적용하여 Pod를 여러 노드에 분산 배치할 계획입니다. 
+
+Topology Spread Constraints는 필요 시에 도입하여 Pod가 더 균등하게 분산되도록 할 계획입니다.
 
 ```yaml
 spec:
@@ -636,6 +658,20 @@ spec:
                       values:
                         - backend
                 topologyKey: kubernetes.io/hostname
+                
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: backend
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: backend
 ```
 
 ## 3.4.장애 시 재시작 정책 및 자가 치유(Self-healing)
@@ -648,8 +684,16 @@ Pod 내부 컨테이너가 비정상적으로 종료될 경우 kubelet이 자동
 
 - livenessProbe: 애플리케이션이 정상적으로 동작하지 않을 경우 컨테이너를 재시작합니다.
 - readinessProbe: Pod가 요청을 처리할 준비가 되었을 때만 Service 엔드포인트에 등록됩니다.
+- livenessProbe: Spring 기반 애플리케이션은 초기 기동 시간이 상대적으로 길 수 있으므로, 필요 시 startupProbe를 함께 적용하여 초기 구동 중 livenessProbe에 의해 불필요한 재시작이 발생하지 않도록 할 계획입니다.
 
 ```yaml
+startupProbe:
+  httpGet:
+    path: /actuator/health
+    port: 9101
+  failureThreshold: 30 # 30번 연속 실패 시 
+  periodSeconds: 10 # 10초 마다
+
 livenessProbe:
   httpGet:
     path: /actuator/health
@@ -662,7 +706,8 @@ readinessProbe:
     path: /actuator/health
     port: 9101
   initialDelaySeconds: 10
-  periodSeconds: 5
+  periodSeconds: 5 
+  failureThreshold: 3
 ```
 
 이를 통해 장애 발생 시 서비스 영향 범위를 최소화하고 안정적인 서비스 운영이 가능할 것입니다.
@@ -678,6 +723,180 @@ Helm Chart를 사용하면 환경(dev, staging, prod)에 따라 설정 값을 �
 ## 3.6. 모니터링 및 장애 알림
 
 클러스터 상태 및 애플리케이션 성능 모니터링을 위해 Prometheus 기반 메트릭 수집과 Grafana 대시보드를 구성할 계획입니다. 또한 Node Exporter를 통해 노드 수준 메트릭을 수집하고, metrics-server를 통해 HPA를 위한 리소스 사용률 메트릭을 제공하도록 할 것입니다. 
+
+이때 Prometheus는 Stateful하다는 특징을 갖기에 이외 구성 요소 구성 완료 후에 도입할 예정입니다. 
+
+## 3.7. ConfigMap, Secret 명세
+
+### 파일 목록
+
+- 프론트엔드
+    - `frontend-config.yaml`
+- 백엔드
+    - `backend-config.yaml`
+    - `backend-secret.yaml`
+- 인공지능
+    - `ai-config.yaml`
+    - `ai-secret.yaml`
+
+### 파일 예시
+
+- 프론트엔드
+    - `frontend-config.yaml`
+        
+        ```yaml
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: frontend-config
+        data:
+          VITE_API_BASE_URL: "https://dev.scuad.kr"
+        ```
+        
+- 백엔드
+    - `backend-config.yaml`
+        
+        ```yaml
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: backend-config
+        data:
+          # --- AWS S3 ---
+          AWS_S3_BUCKET: "scuad-project"
+          AWS_REGION: "ap-northeast-2"
+        
+          # --- AI Service ---
+          AI_SERVICE_URL: "http://internal-scuad-dev-internal-alb-1174286795.ap-northeast-2.elb.amazonaws.com"
+        
+          # --- Kakao OAuth ---
+          KAKAO_REDIRECT_URI: "https://dev.scuad.kr/api/v1/auth/kakao/callback"
+        
+          # --- JWT ---
+          JWT_ACCESS_TOKEN_EXPIRATION: "1800000"
+          JWT_REFRESH_TOKEN_EXPIRATION: "1209600000"
+        
+          # --- Application ---
+          SERVER_PORT: "8080"
+          APP_FRONTEND_URL: "https://dev.scuad.kr"
+        
+          # --- Profile ---
+          SPRING_PROFILES_ACTIVE: "dev"
+        
+          # --- docker compose / image info ---
+          ECR_REGISTRY: "209192769586.dkr.ecr.ap-northeast-2.amazonaws.com"
+          BACKEND_REPO: "scuad-backend"
+          BACKEND_TAG: "develop-latest"
+        
+          # --- proxy ---
+          HTTP_PROXY: "http://10.1.1.73:3128"
+          HTTPS_PROXY: "http://10.1.1.73:3128"
+          NO_PROXY: "localhost,127.0.0.1,10.0.0.0/8,.amazonaws.com"
+          JAVA_TOOL_OPTIONS: "-Dhttp.proxyHost=10.1.1.73 -Dhttp.proxyPort=3128 -Dhttps.proxyHost=10.1.1.73 -Dhttps.proxyPort=3128 -Dhttp.nonProxyHosts=localhost|127.*|10.*|*.amazonaws.com"
+        ```
+        
+    - `backend-secret.yaml`
+        
+        ```yaml
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: backend-secret
+        type: Opaque
+        stringData:
+          # --- DATABASE ---
+          DB_HOST: "my-db-host"
+          DB_PORT: "3306"
+          DB_SCHEMA: "my-db-schema"
+          DB_USERNAME: "my-db-username"
+          DB_PASSWORD: "my-db-password"
+        
+          # --- AWS S3 ---
+          AWS_ACCESS_KEY: "my-aws-access-key"
+          AWS_SECRET_KEY: "my-aws-secret-key"
+        
+          # --- Kakao OAuth ---
+          KAKAO_CLIENT_ID: "my-kakao-client-id"
+          KAKAO_CLIENT_SECRET: "my-kakao-client-secret"
+        
+          # --- JWT ---
+          JWT_SECRET: "my-jwt-secret"
+        
+          # --- Load Test ---
+          LOADTEST_SECRET: "my-loadtest-secret"
+        ```
+        
+- 인공지능
+    - `ai-config.yaml`
+        
+        ```yaml
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: ai-config
+        data:
+          PROFILE: "DEV"
+          USE_MOCK: "false"
+        
+          WEAVIATE_HOST: "127.0.0.1"
+          WEAVIATE_PORT: "8080"
+          WEAVIATE_GRPC_PORT: "50051"
+        
+          LLM_PROVIDER: "gemini"
+          OPENAI_MODEL: "gpt-4o-mini"
+          GOOGLE_MODEL: "gemini-3-flash-preview"
+          VLLM_BASE_URL: "https://......./v1"
+          VLLM_MODEL: "Qwen/Qwen3-8B-FP8"
+          EMBEDDING_MODEL: "openai/text-embedding-3-small"
+        
+          LANGFUSE_BASE_URL: "http://127.0.0.1:3000"
+        
+          AWS_REGION: "ap-northeast-2"
+          AWS_S3_BUCKET_NAME: "scuad-project"
+        
+          # forward proxy
+          HTTP_PROXY: "http://10.1.1.73:3128"
+          HTTPS_PROXY: "http://10.1.1.73:3128"
+          NO_PROXY: "localhost,127.0.0.1,10.0.0.0/8,amazonaws.com"
+        ```
+        
+    - `ai-secret.yaml`
+        
+        ```yaml
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ai-secret
+        type: Opaque
+        stringData:
+          # --- API / LLM Keys ---
+          OPENAI_API_KEY: "my-openai-api-key"
+          GOOGLE_API_KEY: "my-google-api-key"
+          LANGFUSE_SECRET_KEY: "my-langfuse-secret-key"
+          LANGFUSE_PUBLIC_KEY: "my-langfuse-public-key"
+        
+          # --- AWS ---
+          AWS_ACCESS_KEY_ID: "my-aws-access-key-id"
+          AWS_SECRET_ACCESS_KEY: "my-aws-secret-access-key"
+        
+          # --- DATABASE ---
+          DB_HOST: "my-db-host"
+          DB_PORT: "3306"
+          DB_NAME: "my-db-name"
+          DB_USER: "my-db-user"
+          DB_PASSWORD: "my-db-password"
+        ```
+        
+
+### 사용예시
+
+```yaml
+envFrom:
+  - configMapRef:
+      name: backend-config
+  - secretRef:
+      name: backend-secret
+```
 
 # 부록 A
 
