@@ -19,4 +19,4 @@
 ## [[무중단 DB 마이그레이션 보고서]]
 ## [M9 - 도커 기반 배포 구조 전환](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M9-%E2%80%90-%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%A1%B0-%EC%A0%84%ED%99%98)
 ## [M10 - 도커 기반 CI/CD 파이프라인 재설계 및 구현](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M10-%E2%80%90-%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%9E%AC%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84)
-## [M13 - 중앙 집중식 모니터링 시스템 구축](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M10-)
+## [M13 - 중앙 집중식 모니터링 시스템 구축](https://github.com/100-hours-a-week/11-team-service-wiki/wiki/M13-%E2%80%90-%EC%A4%91%EC%95%99-%EC%A7%91%EC%A4%91%EC%8B%9D-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95)
