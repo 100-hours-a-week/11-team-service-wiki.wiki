@@ -146,7 +146,7 @@ Managed Kubernetes인 EKS도 고려했지만 Kubernetes 구성 요소(Control Pl
 ## 2.2. 인프라 토폴로지 및 트래픽 흐름
 
 
-<img width="1498" alt="쿠버네티스2 drawio (3)" src="https://github.com/user-attachments/assets/0a2e87f9-01ee-4617-8728-e7453ef9db23" />
+<img width="1478" alt="쿠버네티스3 drawio (3)" src="https://github.com/user-attachments/assets/4ac47377-733a-4568-bde7-a5379f76e538" />
 
 
 Kubernetes 클러스터는 기존 서비스의 네트워크 구조를 유지하면서 Kubernetes 워크로드를 배치하는 방식으로 설계하였습니다.
