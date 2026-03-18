@@ -144,6 +144,7 @@ Managed Kubernetes인 EKS도 고려했지만 Kubernetes 구성 요소(Control Pl
 - **비용 최적화**: Node에 여러 Pod를 배치해 유휴 자원 감소
 
 ## 2.2. 인프라 토폴로지 및 트래픽 흐름
+
 <img width="1498"alt="쿠버네티스2 drawio (3)" src="https://github.com/user-attachments/assets/1a8bb589-18d8-46fd-98bb-1df9792cd530" />
 
 
