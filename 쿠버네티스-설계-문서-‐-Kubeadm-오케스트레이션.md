@@ -144,8 +144,9 @@ Managed Kubernetes인 EKS도 고려했지만 Kubernetes 구성 요소(Control Pl
 - **비용 최적화**: Node에 여러 Pod를 배치해 유휴 자원 감소
 
 ## 2.2. 인프라 토폴로지 및 트래픽 흐름
+<img width="1498"alt="쿠버네티스2 drawio (3)" src="https://github.com/user-attachments/assets/1a8bb589-18d8-46fd-98bb-1df9792cd530" />
 
-<img width="1468" alt="쿠버네티스3 drawio (2)" src="https://github.com/user-attachments/assets/092efd95-42ba-4257-8eeb-c760f81311c9" />
+
 Kubernetes 클러스터는 기존 서비스의 네트워크 구조를 유지하면서 Kubernetes 워크로드를 배치하는 방식으로 설계하였습니다.
 
 - **Public Subnet**
